@@ -1,0 +1,496 @@
+/* =============================================
+   🎨 STYLE - NK PHONE (Inspiré de Terangaming)
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #1a1a2e;
+}
+
+/* =============================================
+   📋 HEADER / NAVIGATION
+   ============================================= */
+
+.navbar {
+    background: #1a1a2e !important;
+    padding: 15px 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white !important;
+}
+
+.navbar-brand i {
+    color: #e94560;
+    margin-right: 8px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.7) !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+.btn-primary {
+    background: #e94560;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #c73a52;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+}
+
+.btn-outline-light {
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+/* =============================================
+   🏠 HERO SECTION
+   ============================================= */
+
+.hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 80px 0;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e94560;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 30px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(233,69,96,0.2);
+    color: #e94560;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* =============================================
+   📦 CATÉGORIES
+   ============================================= */
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: #6c757d;
+    margin-bottom: 40px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.4s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #eef2f7;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border-color: #e94560;
+}
+
+.category-card i {
+    font-size: 3rem;
+    color: #e94560;
+    margin-bottom: 15px;
+}
+
+.category-card h5 {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.category-card p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* =============================================
+   📱 PRODUITS
+   ============================================= */
+
+.product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #eef2f7;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.product-card .card-body {
+    padding: 20px;
+}
+
+.product-card .badge {
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.product-card .product-name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 10px 0 5px;
+}
+
+.product-card .product-marque {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.product-card .product-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 10px 0;
+}
+
+.product-card .product-price span {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 400;
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+/* =============================================
+   ⭐ AVIS CLIENTS
+   ============================================= */
+
+.avis-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #eef2f7;
+    height: 100%;
+}
+
+.avis-card .stars {
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+.avis-card .avis-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+.avis-card .avis-author {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.avis-card .avis-date {
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+/* =============================================
+   📋 FOOTER
+   ============================================= */
+
+footer {
+    background: #1a1a2e;
+    color: rgba(255,255,255,0.7);
+    padding: 50px 0 20px;
+    margin-top: 60px;
+}
+
+footer h5 {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: white;
+}
+
+footer .marques {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+footer .marques span {
+    background: rgba(255,255,255,0.05);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+}
+
+footer .social i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: rgba(255,255,255,0.5);
+    transition: 0.3s;
+}
+
+footer .social i:hover {
+    color: #e94560;
+}
+
+/* =============================================
+   📝 FORMULAIRES (Login/Register)
+   ============================================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.auth-card .logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-card .logo i {
+    font-size: 3.5rem;
+    color: #e94560;
+}
+
+.auth-card .logo h2 {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.auth-card .logo span {
+    color: #e94560;
+}
+
+.auth-card .form-control {
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 2px solid #eef2f7;
+    transition: 0.3s;
+}
+
+.auth-card .form-control:focus {
+    border-color: #e94560;
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.1);
+}
+
+.auth-card .btn-login {
+    background: #e94560;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.auth-card .btn-login:hover {
+    background: #c73a52;
+    transform: translateY(-2px);
+}
+
+.auth-card .btn-login:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.auth-card .divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.auth-card .divider::before,
+.auth-card .divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.auth-card .divider span {
+    padding: 0 15px;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+/* =============================================
+   📊 ADMIN DASHBOARD
+   ============================================= */
+
+.admin-sidebar {
+    background: #1a1a2e;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.admin-sidebar h4 {
+    color: white;
+    font-weight: 700;
+}
+
+.admin-sidebar h4 i {
+    color: #e94560;
+}
+
+.admin-sidebar a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    padding: 12px 16px;
+    display: block;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.admin-sidebar a:hover {
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+.admin-sidebar a.active {
+    background: #e94560;
+    color: white;
+}
+
+.admin-sidebar a i {
+    margin-right: 10px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.stat-card h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.stat-card p {
+    color: #6c757d;
+    margin: 0;
+}
+
+/* =============================================
+   🎯 RESPONSIVE
+   ============================================= */
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero {
+        padding: 50px 0;
+    }
+    
+    .auth-card {
+        padding: 25px;
+    }
+    
+    .admin-sidebar {
+        min-height: auto;
+        padding: 15px;
+    }
+}
