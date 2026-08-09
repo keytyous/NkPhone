@@ -7,38 +7,194 @@
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .sidebar {
+            background: var(--dark);
+            min-height: 100vh;
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+        }
+        .sidebar .logo {
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 0 24px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logo i { color: var(--primary); margin-right: 10px; }
+        .sidebar .logo span { color: var(--primary); }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.5);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            border-left: 3px solid transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .sidebar .nav-link:hover { color: white; background: rgba(255,255,255,0.04); }
+        .sidebar .nav-link.active {
+            color: white;
+            border-left-color: var(--primary);
+            background: rgba(233,69,96,0.08);
+        }
+        .sidebar .nav-link i { font-size: 1.2rem; width: 24px; }
+        .sidebar .divider { border-color: rgba(255,255,255,0.05); margin: 15px 24px; }
+        .sidebar .logout {
+            color: rgba(255,255,255,0.3);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logout:hover { color: #dc3545; }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .page-header h2 { font-weight: 800; }
+        .page-header p { color: #6c757d; margin: 0; }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-primary-custom:hover { background: #c73a52; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233,69,96,0.3); color: white; }
+        
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #eef2f7;
+            overflow: hidden;
+        }
+        .table-card .card-body { padding: 0; }
+        .table-card table { margin: 0; }
+        .table-card th {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 20px;
+            border-bottom: 2px solid #eef2f7;
+        }
+        .table-card td { padding: 12px 20px; vertical-align: middle; }
+        .table-card tr:hover { background: #f8f9fa; }
+        
+        .product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; }
+        .status-badge {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .status-badge.in-stock { background: #d4edda; color: #155724; }
+        .status-badge.low-stock { background: #fff3cd; color: #856404; }
+        .status-badge.out-of-stock { background: #f8d7da; color: #721c24; }
+        
+        .btn-action {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-action.edit { background: #e9ecef; color: #495057; }
+        .btn-action.edit:hover { background: #0d6efd; color: white; }
+        .btn-action.delete { background: #f8d7da; color: #dc3545; }
+        .btn-action.delete:hover { background: #dc3545; color: white; }
+        
+        @media (max-width: 768px) { .sidebar { min-height: auto; } }
+    </style>
 </head>
 <body>
 
 <div class="container-fluid">
     <div class="row">
-        <!-- Sidebar -->
-        <div class="col-md-2 admin-sidebar">
-            <h4><i class="bi bi-phone"></i> NK Phone</h4>
-            <hr style="border-color: rgba(255,255,255,0.1);">
-            <a href="../dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
-            <a href="products.html" class="active"><i class="bi bi-box"></i> Produits</a>
-            <a href="#"><i class="bi bi-cart"></i> Commandes</a>
-            <hr style="border-color: rgba(255,255,255,0.1);">
-            <a href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+        <!-- ===== SIDEBAR ===== -->
+        <div class="col-md-2 sidebar d-none d-md-block">
+            <div class="logo"><i class="bi bi-phone"></i> NK<span>Phone</span></div>
+            
+            <a href="../dashboard.html" class="nav-link">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="products.html" class="nav-link active">
+                <i class="bi bi-box"></i> Produits
+            </a>
+            <a href="orders.html" class="nav-link">
+                <i class="bi bi-cart"></i> Commandes
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Clients
+            </a>
+            
+            <hr class="divider">
+            
+            <a href="settings.html" class="nav-link">
+                <i class="bi bi-gear"></i> Paramètres
+            </a>
+            <a href="#" class="logout" onclick="logoutUser()">
+                <i class="bi bi-box-arrow-right"></i> Déconnexion
+            </a>
         </div>
         
-        <!-- Main -->
+        <!-- ===== MAIN ===== -->
         <div class="col-md-10 p-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2>📦 Produits</h2>
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">
-                    <i class="bi bi-plus-circle"></i> Ajouter
+            <div class="page-header">
+                <div>
+                    <h2><i class="bi bi-box"></i> Produits</h2>
+                    <p>Gérez votre catalogue de produits</p>
+                </div>
+                <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#productModal">
+                    <i class="bi bi-plus-circle"></i> Ajouter un produit
                 </button>
             </div>
             
-            <div class="card">
+            <!-- Filtres -->
+            <div class="d-flex gap-2 flex-wrap mb-3">
+                <button class="btn btn-sm btn-outline-secondary active" onclick="filterProducts('all')">Tous</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="filterProducts('telephone')">📱 Téléphones</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="filterProducts('accessoire')">🎧 Accessoires</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="filterProducts('stock')">⚠️ Stock faible</button>
+            </div>
+            
+            <!-- Tableau -->
+            <div class="table-card">
                 <div class="card-body">
                     <div id="productsList">
-                        <div class="text-center py-4">
-                            <div class="spinner-border text-primary"></div>
-                            <p>Chargement...</p>
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Chargement des produits...</p>
                         </div>
                     </div>
                 </div>
@@ -47,12 +203,14 @@
     </div>
 </div>
 
-<!-- Modal Ajout -->
+<!-- ============================================= -->
+<!-- 📝 MODAL AJOUT PRODUIT -->
+<!-- ============================================= -->
 <div class="modal fade" id="productModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5><i class="bi bi-plus-circle"></i> Ajouter un produit</h5>
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Ajouter un produit</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -62,13 +220,13 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="form-label">Nom *</label>
-                                <input type="text" id="pNom" class="form-control" required>
+                                <label class="form-label fw-semibold">Nom du produit *</label>
+                                <input type="text" id="pNom" class="form-control" placeholder="iPhone 15 Pro Max" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label class="form-label">Marque</label>
+                                <label class="form-label fw-semibold">Marque</label>
                                 <input type="text" id="pMarque" class="form-control" placeholder="Apple, Samsung...">
                             </div>
                         </div>
@@ -77,43 +235,70 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label class="form-label">Prix (€) *</label>
-                                <input type="number" id="pPrix" class="form-control" step="0.01" required>
+                                <label class="form-label fw-semibold">Prix (€) *</label>
+                                <input type="number" id="pPrix" class="form-control" step="0.01" placeholder="1299.99" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label class="form-label">Stock *</label>
-                                <input type="number" id="pStock" class="form-control" required>
+                                <label class="form-label fw-semibold">Stock *</label>
+                                <input type="number" id="pStock" class="form-control" placeholder="25" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label class="form-label">Type</label>
+                                <label class="form-label fw-semibold">Type</label>
                                 <select id="pType" class="form-select">
-                                    <option value="telephone">Téléphone</option>
-                                    <option value="accessoire">Accessoire</option>
+                                    <option value="telephone">📱 Téléphone</option>
+                                    <option value="accessoire">🎧 Accessoire</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Catégorie</label>
+                                <select id="pCategorie" class="form-select">
+                                    <option value="cat_smartphones">Smartphones</option>
+                                    <option value="cat_accessoires">Accessoires</option>
+                                    <option value="cat_coques">Coques</option>
+                                    <option value="cat_chargeurs">Chargeurs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">État</label>
+                                <select id="pEtat" class="form-select">
+                                    <option value="true">Neuf</option>
+                                    <option value="false">Occasion</option>
                                 </select>
                             </div>
                         </div>
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Description</label>
-                        <textarea id="pDescription" class="form-control" rows="2"></textarea>
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea id="pDescription" class="form-control" rows="3" placeholder="Description du produit..."></textarea>
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Photo *</label>
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-image"></i> Photo du produit *
+                        </label>
                         <input type="file" id="pPhoto" class="form-control" accept="image/*" required>
-                        <img id="pPreview" class="img-fluid mt-2" style="max-height:150px; display:none; border-radius:8px;">
+                        <div class="mt-2">
+                            <img id="pPreview" class="img-thumbnail" style="max-height:150px; display:none;">
+                        </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                 <button type="button" class="btn btn-primary" id="saveProductBtn">
-                    <i class="bi bi-save"></i> Ajouter
+                    <i class="bi bi-save"></i> Ajouter le produit
                 </button>
             </div>
         </div>
@@ -124,21 +309,50 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
-
-<script src="../assets/js/firebase.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isAdmin() {
+    return localStorage.getItem('user_role') === 'admin';
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
 // Vérifier admin
 if (!isAdmin()) {
     window.location.href = '../login.html';
 }
 
-let selectedFile = null;
-
 // =============================================
 // 📸 PRÉVISUALISATION
 // =============================================
+
+let selectedFile = null;
 
 document.getElementById('pPhoto').addEventListener('change', function(e) {
     const file = e.target.files[0];
@@ -151,7 +365,6 @@ document.getElementById('pPhoto').addEventListener('change', function(e) {
     }
     
     selectedFile = file;
-    
     const reader = new FileReader();
     reader.onload = function(e) {
         const preview = document.getElementById('pPreview');
@@ -162,22 +375,60 @@ document.getElementById('pPhoto').addEventListener('change', function(e) {
 });
 
 // =============================================
-// 📦 CHARGER LES PRODUITS
+// 📦 PRODUITS
 // =============================================
 
-async function loadProducts() {
+let allProducts = [];
+
+async function loadProducts(filter = 'all') {
     try {
-        const snapshot = await db.collection('products').orderBy('dateCreation', 'desc').get();
+        let query = db.collection('products').orderBy('dateCreation', 'desc');
+        const snapshot = await query.get();
+        
         const container = document.getElementById('productsList');
         
         if (snapshot.empty) {
-            container.innerHTML = '<p class="text-center text-muted">Aucun produit</p>';
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-box display-1 text-muted"></i>
+                    <p class="text-muted mt-2">Aucun produit dans le catalogue</p>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#productModal">
+                        <i class="bi bi-plus-circle"></i> Ajouter votre premier produit
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        let products = [];
+        snapshot.forEach(doc => {
+            products.push({ id: doc.id, ...doc.data() });
+        });
+        allProducts = products;
+        
+        // Filtrer
+        let filtered = products;
+        if (filter === 'telephone') {
+            filtered = products.filter(p => p.type === 'telephone');
+        } else if (filter === 'accessoire') {
+            filtered = products.filter(p => p.type === 'accessoire');
+        } else if (filter === 'stock') {
+            filtered = products.filter(p => p.stock < 10);
+        }
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-search display-1 text-muted"></i>
+                    <p class="text-muted mt-2">Aucun produit ne correspond à ce filtre</p>
+                </div>
+            `;
             return;
         }
         
         let html = `
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table">
                     <thead>
                         <tr>
                             <th>Photo</th>
@@ -192,20 +443,24 @@ async function loadProducts() {
                     <tbody>
         `;
         
-        snapshot.forEach(doc => {
-            const p = doc.data();
+        filtered.forEach(p => {
             const image = p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/50';
+            const stockClass = p.stock > 10 ? 'in-stock' : p.stock > 0 ? 'low-stock' : 'out-of-stock';
+            const stockLabel = p.stock > 10 ? 'En stock' : p.stock > 0 ? 'Stock faible' : 'Rupture';
             
             html += `
                 <tr>
-                    <td><img src="${image}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.src='https://via.placeholder.com/50'"></td>
+                    <td><img src="${image}" class="product-img" onerror="this.src='https://via.placeholder.com/50'"></td>
                     <td><strong>${p.nom}</strong></td>
                     <td>${p.marque || '-'}</td>
-                    <td>${p.prix} €</td>
-                    <td><span class="badge ${p.stock > 10 ? 'bg-success' : 'bg-warning'}">${p.stock}</span></td>
+                    <td><strong>${p.prix} €</strong></td>
+                    <td><span class="status-badge ${stockClass}">${stockLabel} (${p.stock})</span></td>
                     <td><span class="badge ${p.type === 'telephone' ? 'bg-primary' : 'bg-success'}">${p.type}</span></td>
                     <td>
-                        <button class="btn btn-sm btn-danger" onclick="deleteProduct('${doc.id}')">
+                        <button class="btn-action edit" onclick="editProduct('${p.id}')" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-action delete" onclick="deleteProduct('${p.id}')" title="Supprimer">
                             <i class="bi bi-trash"></i>
                         </button>
                     </td>
@@ -218,8 +473,20 @@ async function loadProducts() {
         
     } catch (error) {
         console.error('Erreur:', error);
-        document.getElementById('productsList').innerHTML = '<p class="text-danger">Erreur de chargement</p>';
+        document.getElementById('productsList').innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                <p class="text-danger mt-2">Erreur de chargement</p>
+                <button class="btn btn-sm btn-primary" onclick="loadProducts()">Réessayer</button>
+            </div>
+        `;
     }
+}
+
+function filterProducts(filter) {
+    document.querySelectorAll('.btn-outline-secondary').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    loadProducts(filter);
 }
 
 // =============================================
@@ -227,16 +494,25 @@ async function loadProducts() {
 // =============================================
 
 async function deleteProduct(productId) {
-    if (!confirm('Supprimer ce produit ?')) return;
+    if (!confirm('⚠️ Supprimer ce produit définitivement ?')) return;
     
     try {
         await db.collection('products').doc(productId).delete();
-        showToast('Produit supprimé', 'success');
+        showToast('✅ Produit supprimé', 'success');
         loadProducts();
     } catch (error) {
         console.error('Erreur:', error);
-        showToast('Erreur lors de la suppression', 'danger');
+        showToast('❌ Erreur lors de la suppression', 'danger');
     }
+}
+
+// =============================================
+// ✏️ MODIFIER (à implémenter)
+// =============================================
+
+function editProduct(productId) {
+    alert('Fonctionnalité à venir !');
+    // TODO: Implémenter la modification
 }
 
 // =============================================
@@ -249,21 +525,23 @@ document.getElementById('saveProductBtn').addEventListener('click', async functi
     const stock = parseInt(document.getElementById('pStock').value);
     const marque = document.getElementById('pMarque').value.trim();
     const type = document.getElementById('pType').value;
+    const categorie = document.getElementById('pCategorie').value;
+    const etat = document.getElementById('pEtat').value === 'true';
     const description = document.getElementById('pDescription').value.trim();
     
     const alert = document.getElementById('modalAlert');
     alert.style.display = 'none';
     
-    if (!nom || !prix || isNaN(stock)) {
+    if (!nom || isNaN(prix) || isNaN(stock)) {
         alert.className = 'alert alert-warning';
-        alert.textContent = 'Remplissez tous les champs obligatoires';
+        alert.textContent = 'Remplissez tous les champs obligatoires (Nom, Prix, Stock)';
         alert.style.display = 'block';
         return;
     }
     
     if (!selectedFile) {
         alert.className = 'alert alert-warning';
-        alert.textContent = 'Sélectionnez une photo';
+        alert.textContent = 'Sélectionnez une photo pour le produit';
         alert.style.display = 'block';
         return;
     }
@@ -273,37 +551,32 @@ document.getElementById('saveProductBtn').addEventListener('click', async functi
     btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Ajout...';
     
     try {
-        // Créer le produit
         const docRef = await db.collection('products').add({
             nom: nom,
             prix: prix,
             stock: stock,
             marque: marque || 'Sans marque',
             type: type,
-            categorieId: 'cat_smartphones',
-            estNeuf: true,
+            categorieId: categorie,
+            estNeuf: etat,
             description: description || '',
             estActif: true,
             dateCreation: new Date().toISOString()
         });
         
-        // Upload photo
         const path = `products/${docRef.id}/${selectedFile.name}`;
         const ref = storage.ref().child(path);
         const snapshot = await ref.put(selectedFile);
         const imageUrl = await snapshot.ref.getDownloadURL();
         
-        // Mettre à jour
         await db.collection('products').doc(docRef.id).update({
             images: [imageUrl]
         });
         
-        // Fermer modal
         bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
-        showToast('✅ Produit ajouté !', 'success');
+        showToast('✅ Produit ajouté avec succès !', 'success');
         loadProducts();
         
-        // Réinitialiser
         document.getElementById('productForm').reset();
         document.getElementById('pPreview').style.display = 'none';
         selectedFile = null;
@@ -316,8 +589,43 @@ document.getElementById('saveProductBtn').addEventListener('click', async functi
     }
     
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-save"></i> Ajouter';
+    btn.innerHTML = '<i class="bi bi-save"></i> Ajouter le produit';
 });
+
+// =============================================
+// 📨 TOAST
+// =============================================
+
+function showToast(message, type = 'success') {
+    const container = document.createElement('div');
+    container.className = 'position-fixed bottom-0 end-0 p-3';
+    container.style.zIndex = '9999';
+    
+    const colors = {
+        success: 'bg-success',
+        danger: 'bg-danger',
+        warning: 'bg-warning',
+        info: 'bg-info'
+    };
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white ${colors[type] || 'bg-primary'} border-0`;
+    toast.role = 'alert';
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    container.appendChild(toast);
+    document.body.appendChild(container);
+    
+    const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+    bsToast.show();
+    
+    setTimeout(() => container.remove(), 4000);
+}
 
 // =============================================
 // 🚀 INIT

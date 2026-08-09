@@ -10,61 +10,184 @@
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
         
-        .navbar { background: #1a1a2e !important; padding: 12px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
-        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: white !important; }
+        /* ===== HEADER ===== */
+        .navbar { 
+            background: #1a1a2e !important; 
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-brand { 
+            font-weight: 700; 
+            font-size: 1.4rem; 
+            color: white !important; 
+        }
         .navbar-brand i { color: #e94560; margin-right: 8px; }
-        .nav-link { color: rgba(255,255,255,0.7) !important; font-weight: 500; padding: 8px 16px !important; transition: 0.3s; }
+        .nav-link { 
+            color: rgba(255,255,255,0.7) !important; 
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: 0.3s;
+        }
         .nav-link:hover { color: white !important; }
         .nav-link i { margin-right: 5px; }
         
-        .btn-nav { padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-decoration: none; display: inline-block; }
-        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.2); }
-        .btn-nav-outline:hover { color: white; border-color: white; }
-        .btn-nav-primary { background: #e94560; color: white; border: 2px solid #e94560; }
-        .btn-nav-primary:hover { background: #c73a52; border-color: #c73a52; color: white; }
+        .btn-nav { 
+            padding: 8px 20px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            text-decoration: none; 
+            display: inline-block; 
+        }
+        .btn-nav-outline { 
+            color: rgba(255,255,255,0.7); 
+            border: 2px solid rgba(255,255,255,0.2); 
+        }
+        .btn-nav-outline:hover { 
+            color: white; 
+            border-color: #e94560; 
+        }
+        .btn-nav-primary { 
+            background: #e94560; 
+            color: white; 
+            border: 2px solid #e94560; 
+        }
+        .btn-nav-primary:hover { 
+            background: #c73a52; 
+            color: white; 
+        }
         
-        .page-header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 40px 0; color: white; }
-        .page-header h1 { font-size: 2.5rem; font-weight: 700; }
-        .page-header p { color: rgba(255,255,255,0.8); }
+        /* ===== PAGE HEADER ===== */
+        .page-header { 
+            background: linear-gradient(135deg, #1a1a2e, #16213e); 
+            padding: 40px 0; 
+            color: white; 
+        }
+        .page-header h1 { font-weight: 700; }
+        .page-header p { color: rgba(255,255,255,0.7); }
         
-        .product-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid #eef2f7; height: 100%; transition: 0.3s; }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .product-card img { width: 100%; height: 200px; object-fit: contain; padding: 20px; background: #f8f9fa; }
-        .product-card .card-body { padding: 20px; }
-        .product-card .product-name { font-weight: 600; font-size: 1rem; margin: 10px 0 5px; }
-        .product-card .product-price { font-size: 1.2rem; font-weight: 700; color: #e94560; margin: 10px 0; }
-        .product-card .btn-add { background: #e94560; color: white; border: none; border-radius: 8px; padding: 8px; width: 100%; transition: 0.3s; }
-        .product-card .btn-add:hover { background: #c73a52; }
-        
-        .filter-sidebar { background: white; border-radius: 16px; padding: 20px; border: 1px solid #eef2f7; }
-        .filter-sidebar h6 { font-weight: 600; margin-bottom: 15px; }
+        /* ===== FILTRES ===== */
+        .filter-sidebar { 
+            background: white; 
+            border-radius: 12px; 
+            padding: 20px; 
+            border: 1px solid #eef2f7;
+        }
+        .filter-sidebar h6 { font-weight: 600; }
         .filter-sidebar .form-check { margin-bottom: 8px; }
+        .filter-sidebar .btn-reset {
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            width: 100%;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .filter-sidebar .btn-reset:hover { background: #e94560; }
         
-        footer { background: #1a1a2e; color: rgba(255,255,255,0.7); padding: 50px 0 20px; margin-top: 50px; }
+        .filter-sidebar .form-control {
+            border-radius: 8px;
+            border: 2px solid #eef2f7;
+            padding: 8px 12px;
+        }
+        .filter-sidebar .form-control:focus {
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233,69,96,0.1);
+        }
+        
+        /* ===== PRODUITS ===== */
+        .product-card { 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            border: 1px solid #eef2f7; 
+            height: 100%; 
+            transition: 0.3s; 
+        }
+        .product-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: contain; 
+            padding: 20px; 
+            background: #f8f9fa; 
+        }
+        .product-card .card-body { padding: 16px; }
+        .product-card .badge { 
+            font-size: 0.7rem; 
+            padding: 4px 12px; 
+            border-radius: 50px; 
+        }
+        .product-card .product-name { 
+            font-weight: 600; 
+            font-size: 1rem; 
+            margin: 10px 0 4px;
+        }
+        .product-card .product-marque { 
+            color: #6c757d; 
+            font-size: 0.85rem; 
+        }
+        .product-card .product-price { 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            color: #e94560; 
+            margin: 8px 0 12px; 
+        }
+        .product-card .btn-add { 
+            background: #e94560; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            padding: 8px; 
+            width: 100%; 
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .product-card .btn-add:hover { 
+            background: #c73a52; 
+        }
+        
+        /* ===== FOOTER ===== */
+        footer { 
+            background: #1a1a2e; 
+            color: rgba(255,255,255,0.6); 
+            padding: 30px 0 20px; 
+            margin-top: 50px;
+        }
         footer h5 { color: white; font-weight: 600; }
-        footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
         footer a:hover { color: white; }
-        .marques { display: flex; flex-wrap: wrap; gap: 10px; }
-        .marques span { background: rgba(255,255,255,0.05); padding: 6px 15px; border-radius: 50px; font-size: 0.85rem; }
         
-        @media (max-width: 768px) { .page-header h1 { font-size: 1.8rem; } }
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.8rem; }
+            .filter-sidebar { margin-bottom: 20px; }
+        }
     </style>
 </head>
 <body>
 
-<!-- HEADER -->
+<!-- ============================================= -->
+<!-- 📋 HEADER -->
+<!-- ============================================= -->
 <nav class="navbar navbar-expand-lg">
     <div class="container">
-        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK Phone</a>
+        <a class="navbar-brand" href="../index.html">
+            <i class="bi bi-phone"></i> NK Phone
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house"></i> Accueil</a></li>
                 <li class="nav-item"><a class="nav-link active" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
-                <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-tag"></i> Marques</a></li>
                 <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-star"></i> Avis</a></li>
                 <li class="nav-item" id="navUser"></li>
             </ul>
@@ -72,7 +195,9 @@
     </div>
 </nav>
 
-<!-- HEADER PAGE -->
+<!-- ============================================= -->
+<!-- 📋 PAGE HEADER -->
+<!-- ============================================= -->
 <section class="page-header">
     <div class="container">
         <div class="row">
@@ -84,7 +209,9 @@
     </div>
 </section>
 
-<!-- CONTENU -->
+<!-- ============================================= -->
+<!-- 📦 CONTENU -->
+<!-- ============================================= -->
 <section class="container py-4">
     <div class="row">
         <!-- FILTRES -->
@@ -113,7 +240,7 @@
                     <input type="number" id="prixMax" class="form-control form-control-sm" placeholder="Max" onchange="filterProducts()">
                 </div>
                 
-                <button class="btn btn-primary btn-sm w-100 mt-3" onclick="resetFilters()">
+                <button class="btn-reset mt-3" onclick="resetFilters()">
                     <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
                 </button>
             </div>
@@ -121,14 +248,14 @@
         
         <!-- PRODUITS -->
         <div class="col-lg-9">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <span id="productCount">0 produits</span>
-                <div>
-                    <label class="me-2">Trier par :</label>
-                    <select class="form-select form-select-sm d-inline-block w-auto" onchange="filterProducts()">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <span id="productCount" class="fw-semibold">0 produits</span>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="text-muted small">Trier :</label>
+                    <select class="form-select form-select-sm" style="width:auto;" onchange="filterProducts()">
                         <option value="date">Plus récents</option>
-                        <option value="prix">Prix croissant</option>
-                        <option value="prixDesc">Prix décroissant</option>
+                        <option value="prix">Prix ↑</option>
+                        <option value="prixDesc">Prix ↓</option>
                     </select>
                 </div>
             </div>
@@ -138,14 +265,16 @@
                     <div class="spinner-border text-primary" role="status">
                         <span class="visually-hidden">Chargement...</span>
                     </div>
-                    <p class="mt-2">Chargement des produits...</p>
+                    <p class="mt-2 text-muted">Chargement des produits...</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ============================================= -->
+<!-- 📋 FOOTER -->
+<!-- ============================================= -->
 <footer>
     <div class="container">
         <div class="row">
@@ -162,9 +291,13 @@
             </div>
             <div class="col-md-4">
                 <h5>Marques</h5>
-                <div class="marques">
-                    <span>Apple</span><span>Samsung</span><span>Google</span>
-                    <span>Xiaomi</span><span>Spigen</span><span>Anker</span>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-secondary">Apple</span>
+                    <span class="badge bg-secondary">Samsung</span>
+                    <span class="badge bg-secondary">Google</span>
+                    <span class="badge bg-secondary">Xiaomi</span>
+                    <span class="badge bg-secondary">Spigen</span>
+                    <span class="badge bg-secondary">Anker</span>
                 </div>
             </div>
         </div>
@@ -173,6 +306,9 @@
     </div>
 </footer>
 
+<!-- ============================================= -->
+<!-- 🔥 FIREBASE -->
+<!-- ============================================= -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -196,15 +332,11 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 // =============================================
-// 🔐 NAVIGATION
+// 🔐 AUTH
 // =============================================
 
 function isLoggedIn() {
     return !!localStorage.getItem('user_uid');
-}
-
-function isAdmin() {
-    return localStorage.getItem('user_role') === 'admin';
 }
 
 function logoutUser() {
@@ -221,13 +353,18 @@ function updateNav() {
         const nom = localStorage.getItem('user_nom') || 'Compte';
         nav.innerHTML = `
             <div class="d-flex align-items-center gap-2">
-                <a class="nav-link" href="#"><i class="bi bi-cart"></i> <span class="badge bg-danger">0</span></a>
+                <a class="nav-link" href="cart.html">
+                    <i class="bi bi-cart"></i>
+                    <span class="badge bg-danger rounded-pill" id="cartCount">0</span>
+                </a>
                 <div class="dropdown">
                     <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
                         <i class="bi bi-person-circle"></i> ${nom}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        ${isAdmin() ? '<li><a class="dropdown-item" href="../dashboard.html"><i class="bi bi-gear"></i> Admin</a></li><li><hr class="dropdown-divider"></li>' : ''}
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil</a></li>
+                        <li><a class="dropdown-item" href="orders.html"><i class="bi bi-clock-history"></i> Commandes</a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
                     </ul>
                 </div>
@@ -236,22 +373,41 @@ function updateNav() {
     } else {
         nav.innerHTML = `
             <div class="d-flex align-items-center gap-2">
-                <a class="btn btn-nav btn-nav-outline" href="../login.html"><i class="bi bi-box-arrow-in-right"></i> Connexion</a>
-                <a class="btn btn-nav btn-nav-primary" href="../register.html"><i class="bi bi-person-plus"></i> Inscription</a>
+                <a class="btn btn-nav btn-nav-outline" href="../login.html">Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html">Inscription</a>
             </div>
         `;
     }
 }
 
-auth.onAuthStateChanged(() => updateNav());
+auth.onAuthStateChanged(() => {
+    updateNav();
+    loadCartCount();
+});
 updateNav();
+
+// =============================================
+// 🛒 COMPTEUR PANIER
+// =============================================
+
+async function loadCartCount() {
+    try {
+        if (!isLoggedIn()) return;
+        const userId = localStorage.getItem('user_uid');
+        const doc = await db.collection('cart').doc(`panier_${userId}`).get();
+        const count = doc.exists && doc.data().items ? doc.data().items.reduce((sum, i) => sum + i.quantite, 0) : 0;
+        const badge = document.getElementById('cartCount');
+        if (badge) badge.textContent = count;
+    } catch (e) {
+        console.error('Erreur panier:', e);
+    }
+}
 
 // =============================================
 // 📦 PRODUITS
 // =============================================
 
 let allProducts = [];
-let filteredProducts = [];
 
 async function loadProducts() {
     try {
@@ -269,71 +425,74 @@ async function loadProducts() {
     } catch (error) {
         console.error('Erreur:', error);
         document.getElementById('productsContainer').innerHTML = `
-            <div class="col-12 text-center">
-                <p class="text-danger">❌ Erreur de chargement</p>
-                <p class="text-muted small">Veuillez vérifier votre connexion</p>
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                <p class="text-danger mt-3">Erreur de chargement</p>
+                <button class="btn btn-sm btn-primary" onclick="loadProducts()">Réessayer</button>
             </div>
         `;
     }
 }
 
 function filterProducts() {
+    const typeAll = document.getElementById('typeAll').checked;
     const typeTelephone = document.getElementById('typeTelephone').checked;
     const typeAccessoire = document.getElementById('typeAccessoire').checked;
-    const typeAll = document.getElementById('typeAll').checked;
     const prixMin = parseFloat(document.getElementById('prixMin').value) || 0;
     const prixMax = parseFloat(document.getElementById('prixMax').value) || Infinity;
     const sort = document.querySelector('select').value;
     
-    filteredProducts = allProducts.filter(p => {
-        // Filtre type
+    let filtered = allProducts.filter(p => {
         if (!typeAll) {
             if (typeTelephone && p.type !== 'telephone') return false;
             if (typeAccessoire && p.type !== 'accessoire') return false;
             if (!typeTelephone && !typeAccessoire) return false;
         }
-        
-        // Filtre prix
         if (p.prix < prixMin || p.prix > prixMax) return false;
-        
         return true;
     });
     
-    // Tri
     switch(sort) {
-        case 'prix': filteredProducts.sort((a, b) => a.prix - b.prix); break;
-        case 'prixDesc': filteredProducts.sort((a, b) => b.prix - a.prix); break;
-        default: filteredProducts.sort((a, b) => new Date(b.dateCreation) - new Date(a.dateCreation));
+        case 'prix': filtered.sort((a, b) => a.prix - b.prix); break;
+        case 'prixDesc': filtered.sort((a, b) => b.prix - a.prix); break;
+        default: filtered.sort((a, b) => new Date(b.dateCreation) - new Date(a.dateCreation));
     }
     
-    displayProducts();
+    displayProducts(filtered);
 }
 
-function displayProducts() {
+function displayProducts(products) {
     const container = document.getElementById('productsContainer');
-    document.getElementById('productCount').textContent = `${filteredProducts.length} produits`;
+    document.getElementById('productCount').textContent = `${products.length} produit${products.length > 1 ? 's' : ''}`;
     
-    if (filteredProducts.length === 0) {
+    if (products.length === 0) {
         container.innerHTML = `
             <div class="col-12 text-center py-5">
                 <i class="bi bi-search display-1 text-muted"></i>
-                <p class="text-muted">Aucun produit trouvé</p>
+                <h5 class="mt-3">Aucun produit trouvé</h5>
+                <p class="text-muted">Essayez de modifier vos filtres</p>
             </div>
         `;
         return;
     }
     
     let html = '';
-    filteredProducts.forEach(p => {
-        const image = p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/300x200?text=NK+Phone';
+    products.forEach(p => {
+        const image = p.images && p.images[0] 
+            ? p.images[0] 
+            : 'https://via.placeholder.com/300x200?text=NK+Phone';
+        
         html += `
             <div class="col-lg-4 col-md-6">
                 <div class="product-card">
                     <img src="${image}" alt="${p.nom}" onerror="this.src='https://via.placeholder.com/300x200?text=NK+Phone'">
                     <div class="card-body">
-                        <span class="badge ${p.type === 'telephone' ? 'bg-primary' : 'bg-success'}">${p.type}</span>
+                        <div>
+                            <span class="badge ${p.type === 'telephone' ? 'bg-primary' : 'bg-success'}">${p.type}</span>
+                            ${p.estPromotion ? '<span class="badge bg-danger">Promo</span>' : ''}
+                        </div>
                         <div class="product-name">${p.nom}</div>
-                        <div class="product-marque small text-muted"><i class="bi bi-tag"></i> ${p.marque || 'Sans marque'}</div>
+                        <div class="product-marque"><i class="bi bi-tag"></i> ${p.marque || 'Sans marque'}</div>
                         <div class="product-price">${p.prix} €</div>
                         <button class="btn-add" onclick="addToCart('${p.id}')">
                             <i class="bi bi-cart-plus"></i> Ajouter au panier
@@ -352,16 +511,63 @@ function resetFilters() {
     document.getElementById('typeAccessoire').checked = false;
     document.getElementById('prixMin').value = '';
     document.getElementById('prixMax').value = '';
+    document.querySelector('select').value = 'date';
     filterProducts();
 }
 
-function addToCart(productId) {
+// =============================================
+// 🛒 AJOUTER AU PANIER
+// =============================================
+
+async function addToCart(productId) {
     if (!isLoggedIn()) {
         alert('Veuillez vous connecter pour ajouter au panier');
         window.location.href = '../login.html';
         return;
     }
-    alert('🛒 Produit ajouté au panier !');
+    
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const product = allProducts.find(p => p.id === productId);
+        if (!product) return;
+        
+        const cartRef = db.collection('cart').doc(`panier_${userId}`);
+        const doc = await cartRef.get();
+        
+        let items = [];
+        if (doc.exists && doc.data().items) {
+            items = doc.data().items;
+        }
+        
+        const existing = items.find(i => i.productId === productId);
+        if (existing) {
+            existing.quantite += 1;
+        } else {
+            items.push({
+                productId: product.id,
+                nom: product.nom,
+                prix: product.prix,
+                quantite: 1,
+                image: product.images && product.images[0] ? product.images[0] : ''
+            });
+        }
+        
+        const total = items.reduce((sum, i) => sum + (i.prix * i.quantite), 0);
+        
+        await cartRef.set({
+            userId: userId,
+            items: items,
+            total: total,
+            dateModification: new Date().toISOString()
+        });
+        
+        loadCartCount();
+        alert('✅ Produit ajouté au panier !');
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        alert('❌ Erreur lors de l\'ajout au panier');
+    }
 }
 
 // =============================================

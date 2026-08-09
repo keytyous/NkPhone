@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valider commande - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .navbar { background: var(--dark) !important; padding: 14px 0; }
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: white !important; }
+        .navbar-brand i { color: var(--primary); margin-right: 8px; }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link { color: rgba(255,255,255,0.6) !important; font-weight: 500; padding: 8px 18px !important; }
+        .nav-link:hover { color: white !important; }
+        
+        .btn-nav { padding: 10px 24px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.15); }
+        .btn-nav-outline:hover { color: white; border-color: var(--primary); }
+        .btn-nav-primary { background: var(--primary); color: white; border: 2px solid var(--primary); }
+        .btn-nav-primary:hover { background: #c73a52; color: white; }
+        
+        .page-header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 40px 0; color: white; }
+        .page-header h1 { font-weight: 800; }
+        .page-header p { color: rgba(255,255,255,0.7); }
+        
+        .checkout-card { background: white; border-radius: 16px; padding: 30px; border: 1px solid #eef2f7; }
+        .checkout-card .form-control { border-radius: 10px; border: 2px solid #eef2f7; padding: 12px 16px; }
+        .checkout-card .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(233,69,96,0.1); }
+        .checkout-card .btn-order { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; width: 100%; transition: 0.3s; }
+        .checkout-card .btn-order:hover { background: #c73a52; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233,69,96,0.3); }
+        
+        .order-summary { background: #f8f9fa; border-radius: 12px; padding: 20px; }
+        .order-summary .item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eef2f7; }
+        .order-summary .total { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+        
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 30px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK<span>Phone</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
+                <li class="nav-item" id="navUser"></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HEADER PAGE -->
+<section class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1><i class="bi bi-check-circle"></i> Validation de la commande</h1>
+                <p>Vérifiez vos informations et validez votre commande</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENU -->
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="checkout-card">
+                <h5 class="fw-bold mb-3"><i class="bi bi-person"></i> Informations de livraison</h5>
+                
+                <form id="checkoutForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Nom complet</label>
+                            <input type="text" id="nom" class="form-control" placeholder="Jean Dupont" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="jean@email.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Adresse de livraison</label>
+                        <input type="text" id="adresse" class="form-control" placeholder="12 Rue de Paris" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Ville</label>
+                            <input type="text" id="ville" class="form-control" placeholder="Lyon" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Code postal</label>
+                            <input type="text" id="codePostal" class="form-control" placeholder="69000" required>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-credit-card"></i> Mode de paiement</h5>
+                    <div class="mb-3">
+                        <select id="paiement" class="form-select" required>
+                            <option value="">Choisir un mode de paiement</option>
+                            <option value="carte">Carte bancaire</option>
+                            <option value="wave">Wave / Orange Money</option>
+                            <option value="livraison">Paiement à la livraison</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-order">
+                        <i class="bi bi-check-circle"></i> Confirmer la commande
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="col-lg-5">
+            <div class="checkout-card">
+                <h5 class="fw-bold mb-3"><i class="bi bi-cart"></i> Récapitulatif</h5>
+                <div class="order-summary" id="orderSummary">
+                    <p class="text-muted text-center">Chargement...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="text-center mb-0">&copy; 2026 NK Phone — Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isLoggedIn() {
+    return !!localStorage.getItem('user_uid');
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+function updateNav() {
+    const nav = document.getElementById('navUser');
+    if (!nav) return;
+    
+    if (isLoggedIn()) {
+        const nom = localStorage.getItem('user_nom') || 'Compte';
+        nav.innerHTML = `
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle"></i> ${nom}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil</a></li>
+                    <li><a class="dropdown-item" href="orders.html"><i class="bi bi-clock-history"></i> Commandes</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                </ul>
+            </div>
+        `;
+    } else {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-nav btn-nav-outline" href="../login.html">Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html">Inscription</a>
+            </div>
+        `;
+    }
+}
+
+auth.onAuthStateChanged(updateNav);
+updateNav();
+
+// =============================================
+// 🛒 CHARGER PANIER
+// =============================================
+
+async function loadOrderSummary() {
+    const container = document.getElementById('orderSummary');
+    
+    if (!isLoggedIn()) {
+        container.innerHTML = `
+            <p class="text-muted text-center">Connectez-vous pour voir votre panier</p>
+            <a href="../login.html" class="btn btn-primary btn-sm w-100">Se connecter</a>
+        `;
+        return;
+    }
+    
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const doc = await db.collection('cart').doc(`panier_${userId}`).get();
+        
+        if (!doc.exists || !doc.data().items || doc.data().items.length === 0) {
+            container.innerHTML = `
+                <p class="text-muted text-center">Votre panier est vide</p>
+                <a href="catalogue.html" class="btn btn-primary btn-sm w-100">Voir le catalogue</a>
+            `;
+            return;
+        }
+        
+        const data = doc.data();
+        const items = data.items || [];
+        const total = items.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+        
+        let html = '';
+        items.forEach(item => {
+            html += `
+                <div class="item">
+                    <span>${item.nom} x${item.quantite}</span>
+                    <span>${(item.prix * item.quantite).toFixed(2)} €</span>
+                </div>
+            `;
+        });
+        
+        html += `
+            <div class="item fw-bold mt-2" style="border-bottom: none; font-size: 1.1rem;">
+                <span>Total</span>
+                <span class="total">${total.toFixed(2)} €</span>
+            </div>
+        `;
+        
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        container.innerHTML = `<p class="text-danger text-center">Erreur de chargement</p>`;
+    }
+}
+
+// =============================================
+// 📝 VALIDER COMMANDE
+// =============================================
+
+document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const nom = document.getElementById('nom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const adresse = document.getElementById('adresse').value.trim();
+    const ville = document.getElementById('ville').value.trim();
+    const codePostal = document.getElementById('codePostal').value.trim();
+    const paiement = document.getElementById('paiement').value;
+    const btn = this.querySelector('.btn-order');
+    
+    if (!nom || !email || !adresse || !ville || !codePostal || !paiement) {
+        alert('⚠️ Veuillez remplir tous les champs');
+        return;
+    }
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Commande en cours...';
+    
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const cartDoc = await db.collection('cart').doc(`panier_${userId}`).get();
+        const cartData = cartDoc.data();
+        const items = cartData.items || [];
+        const total = items.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+        
+        // Créer la commande
+        await db.collection('orders').add({
+            reference: `NK-${Date.now()}`,
+            userId: userId,
+            client: { nom, email },
+            produits: items,
+            montantTotal: total,
+            statut: 'en_attente',
+            adresseLivraison: { adresse, ville, codePostal },
+            modePaiement: paiement,
+            dateCommande: new Date().toISOString()
+        });
+        
+        // Vider le panier
+        await db.collection('cart').doc(`panier_${userId}`).delete();
+        
+        alert('✅ Commande validée avec succès !');
+        window.location.href = 'orders.html';
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        alert('❌ Erreur lors de la commande: ' + error.message);
+    }
+    
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-check-circle"></i> Confirmer la commande';
+});
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+loadOrderSummary();
+</script>
+
+</body>
+</html>

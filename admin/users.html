@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .sidebar {
+            background: var(--dark);
+            min-height: 100vh;
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+        }
+        .sidebar .logo {
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 0 24px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logo i { color: var(--primary); margin-right: 10px; }
+        .sidebar .logo span { color: var(--primary); }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.5);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            border-left: 3px solid transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .sidebar .nav-link:hover { color: white; background: rgba(255,255,255,0.04); }
+        .sidebar .nav-link.active {
+            color: white;
+            border-left-color: var(--primary);
+            background: rgba(233,69,96,0.08);
+        }
+        .sidebar .nav-link i { font-size: 1.2rem; width: 24px; }
+        .sidebar .divider { border-color: rgba(255,255,255,0.05); margin: 15px 24px; }
+        .sidebar .logout {
+            color: rgba(255,255,255,0.3);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logout:hover { color: #dc3545; }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .page-header h2 { font-weight: 800; }
+        .page-header p { color: #6c757d; margin: 0; }
+        
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #eef2f7;
+            overflow: hidden;
+        }
+        .table-card .card-body { padding: 0; }
+        .table-card table { margin: 0; }
+        .table-card th {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 20px;
+            border-bottom: 2px solid #eef2f7;
+        }
+        .table-card td { padding: 12px 20px; vertical-align: middle; }
+        .table-card tr:hover { background: #f8f9fa; }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #495057;
+            font-size: 1rem;
+        }
+        
+        .status-badge {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-badge.active { background: #d4edda; color: #155724; }
+        .status-badge.inactive { background: #f8d7da; color: #721c24; }
+        
+        .btn-action {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-action.view { background: #e9ecef; color: #495057; }
+        .btn-action.view:hover { background: #0d6efd; color: white; }
+        .btn-action.block { background: #f8d7da; color: #dc3545; }
+        .btn-action.block:hover { background: #dc3545; color: white; }
+        .btn-action.unblock { background: #d4edda; color: #198754; }
+        .btn-action.unblock:hover { background: #198754; color: white; }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #eef2f7;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+        .stat-card h4 { font-weight: 800; font-size: 1.8rem; }
+        .stat-card p { color: #6c757d; margin: 0; font-size: 0.9rem; }
+        .stat-card .icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+        
+        .text-primary-custom { color: #e94560; }
+        .text-success-custom { color: #28a745; }
+        .text-warning-custom { color: #ffc107; }
+        .text-danger-custom { color: #dc3545; }
+        
+        @media (max-width: 768px) { .sidebar { min-height: auto; } }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- ===== SIDEBAR ===== -->
+        <div class="col-md-2 sidebar d-none d-md-block">
+            <div class="logo"><i class="bi bi-phone"></i> NK<span>Phone</span></div>
+            
+            <a href="../dashboard.html" class="nav-link">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="products.html" class="nav-link">
+                <i class="bi bi-box"></i> Produits
+            </a>
+            <a href="orders.html" class="nav-link">
+                <i class="bi bi-cart"></i> Commandes
+            </a>
+            <a href="users.html" class="nav-link active">
+                <i class="bi bi-people"></i> Clients
+            </a>
+            
+            <hr class="divider">
+            
+            <a href="settings.html" class="nav-link">
+                <i class="bi bi-gear"></i> Paramètres
+            </a>
+            <a href="#" class="logout" onclick="logoutUser()">
+                <i class="bi bi-box-arrow-right"></i> Déconnexion
+            </a>
+        </div>
+        
+        <!-- ===== MAIN ===== -->
+        <div class="col-md-10 p-4">
+            <div class="page-header">
+                <div>
+                    <h2><i class="bi bi-people"></i> Clients</h2>
+                    <p>Gérez tous vos clients</p>
+                </div>
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise"></i> Actualiser
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="row g-3 mb-4" id="statsContainer">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="icon text-primary-custom"><i class="bi bi-people"></i></span>
+                        <h4 id="totalClients">0</h4>
+                        <p>Total clients</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="icon text-success-custom"><i class="bi bi-check-circle"></i></span>
+                        <h4 id="activeClients">0</h4>
+                        <p>Clients actifs</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="icon text-warning-custom"><i class="bi bi-clock"></i></span>
+                        <h4 id="newClients">0</h4>
+                        <p>Nouveaux (30j)</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <span class="icon text-danger-custom"><i class="bi bi-cart"></i></span>
+                        <h4 id="totalOrders">0</h4>
+                        <p>Commandes totales</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tableau -->
+            <div class="table-card">
+                <div class="card-body">
+                    <div id="usersList">
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Chargement des clients...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isAdmin() {
+    return localStorage.getItem('user_role') === 'admin';
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+// Vérifier admin
+if (!isAdmin()) {
+    window.location.href = '../login.html';
+}
+
+// =============================================
+// 📦 CLIENTS
+// =============================================
+// =============================================
+// 📦 CLIENTS (Version SANS index)
+// =============================================
+
+async function loadUsers() {
+    try {
+        // ⚠️ PAS de orderBy pour éviter l'index
+        const snapshot = await db.collection('users')
+            .where('role', '==', 'client')
+            .get();
+        
+        const container = document.getElementById('usersList');
+        const clients = [];
+        
+        snapshot.forEach(doc => {
+            clients.push({ id: doc.id, ...doc.data() });
+        });
+        
+        // 🔄 Trier manuellement par date (côté client)
+        clients.sort((a, b) => {
+            const dateA = a.dateCreation ? new Date(a.dateCreation) : new Date(0);
+            const dateB = b.dateCreation ? new Date(b.dateCreation) : new Date(0);
+            return dateB - dateA;
+        });
+        
+        // === STATS ===
+        const total = clients.length;
+        const active = clients.filter(u => u.estActif !== false).length;
+        
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        const newClients = clients.filter(u => {
+            if (!u.dateCreation) return false;
+            const date = new Date(u.dateCreation);
+            return date > thirtyDaysAgo;
+        }).length;
+        
+        // Total commandes
+        let totalOrders = 0;
+        try {
+            const ordersSnapshot = await db.collection('orders').get();
+            totalOrders = ordersSnapshot.size;
+        } catch (e) {
+            console.log('⚠️ Impossible de charger les commandes');
+        }
+        
+        document.getElementById('totalClients').textContent = total;
+        document.getElementById('activeClients').textContent = active;
+        document.getElementById('newClients').textContent = newClients;
+        document.getElementById('totalOrders').textContent = totalOrders;
+        
+        // === AFFICHAGE ===
+        if (clients.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-people display-1 text-muted"></i>
+                    <h5 class="mt-3">Aucun client inscrit</h5>
+                    <p class="text-muted">Les clients apparaîtront ici après leur inscription</p>
+                    <button class="btn btn-sm btn-primary mt-2" onclick="loadUsers()">
+                        <i class="bi bi-arrow-clockwise"></i> Actualiser
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = `
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Ville</th>
+                            <th>Statut</th>
+                            <th>Inscription</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        clients.forEach(u => {
+            const initial = u.nom ? u.nom.charAt(0).toUpperCase() : '?';
+            const isActive = u.estActif !== false;
+            const date = u.dateCreation ? new Date(u.dateCreation).toLocaleDateString('fr-FR') : 'N/A';
+            
+            html += `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="avatar">${initial}</div>
+                            <strong>${u.nom || 'N/A'}</strong>
+                        </div>
+                    </td>
+                    <td>${u.email || 'N/A'}</td>
+                    <td>${u.telephone || 'N/A'}</td>
+                    <td>${u.ville || 'N/A'}</td>
+                    <td><span class="status-badge ${isActive ? 'active' : 'inactive'}">${isActive ? 'Actif' : 'Inactif'}</span></td>
+                    <td>${date}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <button class="btn-action view" onclick="viewUser('${u.id}')" title="Voir détails">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            ${isActive ? `
+                                <button class="btn-action block" onclick="toggleUserStatus('${u.id}', false)" title="Désactiver">
+                                    <i class="bi bi-ban"></i>
+                                </button>
+                            ` : `
+                                <button class="btn-action unblock" onclick="toggleUserStatus('${u.id}', true)" title="Activer">
+                                    <i class="bi bi-check-circle"></i>
+                                </button>
+                            `}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += '</tbody></table></div>';
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        
+        // Message d'erreur plus clair
+        if (error.message && error.message.includes('index')) {
+            document.getElementById('usersList').innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-hourglass-split display-1 text-warning"></i>
+                    <h5 class="mt-3">Index en cours de création</h5>
+                    <p class="text-muted">L'index Firebase est en cours de création. Cela peut prendre 2 à 5 minutes.</p>
+                    <p class="text-muted small">Rafraîchissez la page dans quelques instants.</p>
+                    <button class="btn btn-sm btn-primary mt-2" onclick="loadUsers()">
+                        <i class="bi bi-arrow-clockwise"></i> Réessayer
+                    </button>
+                </div>
+            `;
+        } else {
+            document.getElementById('usersList').innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                    <h5 class="mt-3">Erreur de chargement</h5>
+                    <p class="text-danger">${error.message || 'Erreur inconnue'}</p>
+                    <button class="btn btn-sm btn-primary mt-2" onclick="loadUsers()">
+                        <i class="bi bi-arrow-clockwise"></i> Réessayer
+                    </button>
+                </div>
+            `;
+        }
+    }
+}
+
+// =============================================
+// 🎯 ACTIONS
+// =============================================
+
+function viewUser(userId) {
+    showToast('👤 Détails du client à venir', 'info');
+}
+
+async function toggleUserStatus(userId, activate) {
+    const action = activate ? 'activer' : 'désactiver';
+    if (!confirm(`⚠️ ${action} ce client ?`)) return;
+    
+    try {
+        await db.collection('users').doc(userId).update({
+            estActif: activate
+        });
+        showToast(`✅ Client ${action === 'activer' ? 'activé' : 'désactivé'}`, 'success');
+        loadUsers();
+    } catch (error) {
+        console.error('Erreur:', error);
+        showToast('❌ Erreur lors de l\'opération', 'danger');
+    }
+}
+
+// =============================================
+// 📨 TOAST
+// =============================================
+
+function showToast(message, type = 'success') {
+    const container = document.createElement('div');
+    container.className = 'position-fixed bottom-0 end-0 p-3';
+    container.style.zIndex = '9999';
+    
+    const colors = {
+        success: 'bg-success',
+        danger: 'bg-danger',
+        warning: 'bg-warning',
+        info: 'bg-info'
+    };
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white ${colors[type] || 'bg-primary'} border-0`;
+    toast.role = 'alert';
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    container.appendChild(toast);
+    document.body.appendChild(container);
+    
+    const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+    bsToast.show();
+    
+    setTimeout(() => container.remove(), 4000);
+}
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+// Attendre que Firebase soit chargé
+setTimeout(loadUsers, 500);
+</script>
+
+</body>
+</html>

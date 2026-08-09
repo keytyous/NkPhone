@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes commandes - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .navbar { background: var(--dark) !important; padding: 14px 0; }
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: white !important; }
+        .navbar-brand i { color: var(--primary); margin-right: 8px; }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link { color: rgba(255,255,255,0.6) !important; font-weight: 500; padding: 8px 18px !important; }
+        .nav-link:hover { color: white !important; }
+        
+        .btn-nav { padding: 10px 24px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.15); }
+        .btn-nav-outline:hover { color: white; border-color: var(--primary); }
+        .btn-nav-primary { background: var(--primary); color: white; border: 2px solid var(--primary); }
+        .btn-nav-primary:hover { background: #c73a52; color: white; }
+        
+        .page-header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 40px 0; color: white; }
+        .page-header h1 { font-weight: 800; }
+        .page-header p { color: rgba(255,255,255,0.7); }
+        
+        .order-card { background: white; border-radius: 16px; padding: 20px; border: 1px solid #eef2f7; margin-bottom: 15px; transition: 0.3s; }
+        .order-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .order-card .ref { font-weight: 700; }
+        .order-card .status-badge {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .order-card .status-badge.pending { background: #fff3cd; color: #856404; }
+        .order-card .status-badge.processing { background: #cce5ff; color: #004085; }
+        .order-card .status-badge.shipped { background: #d4edda; color: #155724; }
+        .order-card .status-badge.delivered { background: #198754; color: white; }
+        .order-card .status-badge.cancelled { background: #f8d7da; color: #721c24; }
+        .order-card .product-item { display: inline-block; background: #f8f9fa; padding: 4px 12px; border-radius: 50px; margin: 3px; font-size: 0.85rem; }
+        
+        .empty-orders { text-align: center; padding: 60px 0; }
+        .empty-orders i { font-size: 4rem; color: #ccc; }
+        .empty-orders h3 { font-weight: 700; margin: 20px 0 10px; }
+        .empty-orders p { color: #6c757d; }
+        .empty-orders .btn-shop { background: var(--primary); color: white; padding: 12px 40px; border-radius: 12px; text-decoration: none; font-weight: 600; display: inline-block; }
+        .empty-orders .btn-shop:hover { background: #c73a52; }
+        
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 30px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK<span>Phone</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
+                <li class="nav-item" id="navUser"></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HEADER PAGE -->
+<section class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1><i class="bi bi-clock-history"></i> Mes commandes</h1>
+                <p>Suivez l'historique de vos commandes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENU -->
+<section class="container py-4">
+    <div id="ordersContainer">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+            <p class="mt-2 text-muted">Chargement de vos commandes...</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="text-center mb-0">&copy; 2026 NK Phone — Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isLoggedIn() {
+    return !!localStorage.getItem('user_uid');
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+function updateNav() {
+    const nav = document.getElementById('navUser');
+    if (!nav) return;
+    
+    if (isLoggedIn()) {
+        const nom = localStorage.getItem('user_nom') || 'Compte';
+        nav.innerHTML = `
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle"></i> ${nom}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil</a></li>
+                    <li><a class="dropdown-item" href="orders.html"><i class="bi bi-clock-history"></i> Commandes</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                </ul>
+            </div>
+        `;
+    } else {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-nav btn-nav-outline" href="../login.html">Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html">Inscription</a>
+            </div>
+        `;
+    }
+}
+
+auth.onAuthStateChanged(updateNav);
+updateNav();
+
+// =============================================
+// 📦 CHARGER COMMANDES
+// =============================================
+
+async function loadOrders() {
+    const container = document.getElementById('ordersContainer');
+    
+    if (!isLoggedIn()) {
+        container.innerHTML = `
+            <div class="empty-orders">
+                <i class="bi bi-person"></i>
+                <h3>Connectez-vous</h3>
+                <p>Veuillez vous connecter pour voir vos commandes</p>
+                <a href="../login.html" class="btn-shop">Se connecter</a>
+            </div>
+        `;
+        return;
+    }
+    
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const snapshot = await db.collection('orders')
+            .where('userId', '==', userId)
+            .orderBy('dateCommande', 'desc')
+            .get();
+        
+        if (snapshot.empty) {
+            container.innerHTML = `
+                <div class="empty-orders">
+                    <i class="bi bi-box"></i>
+                    <h3>Aucune commande</h3>
+                    <p>Vous n'avez pas encore passé de commande</p>
+                    <a href="catalogue.html" class="btn-shop">Découvrir le catalogue</a>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        snapshot.forEach(doc => {
+            const o = doc.data();
+            const statusLabels = {
+                'en_attente': 'En attente',
+                'validee': 'Validée',
+                'livree': 'Livrée',
+                'annulee': 'Annulée'
+            };
+            const statusClass = {
+                'en_attente': 'pending',
+                'validee': 'processing',
+                'livree': 'delivered',
+                'annulee': 'cancelled'
+            }[o.statut] || 'pending';
+            
+            const date = o.dateCommande ? new Date(o.dateCommande).toLocaleDateString('fr-FR') : 'N/A';
+            const products = o.produits || [];
+            
+            html += `
+                <div class="order-card">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="ref">${o.reference || 'N/A'}</div>
+                            <div class="text-muted small">${date}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="status-badge ${statusClass}">${statusLabels[o.statut] || o.statut}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="fw-bold">${o.montantTotal || 0} €</span>
+                            <div class="small text-muted">${products.length} article(s)</div>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewOrder('${doc.id}')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        ${products.slice(0, 3).map(p => `
+                            <span class="product-item">${p.nom} x${p.quantite}</span>
+                        `).join('')}
+                        ${products.length > 3 ? `<span class="product-item">+${products.length - 3}</span>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        container.innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                <h5 class="mt-3">Erreur de chargement</h5>
+                <button class="btn btn-sm btn-primary mt-2" onclick="loadOrders()">Réessayer</button>
+            </div>
+        `;
+    }
+}
+
+function viewOrder(orderId) {
+    // À implémenter : afficher les détails de la commande
+    alert('📦 Détails de la commande à venir');
+}
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+loadOrders();
+</script>
+
+</body>
+</html>
