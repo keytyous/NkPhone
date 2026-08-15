@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .navbar { background: var(--dark) !important; padding: 14px 0; }
+        .navbar-brand { font-weight: 800; font-size: 1.4rem; color: white !important; }
+        .navbar-brand i { color: var(--primary); margin-right: 8px; }
+        .navbar-brand span { color: var(--primary); }
+        .nav-link { color: rgba(255,255,255,0.6) !important; font-weight: 500; padding: 8px 18px !important; }
+        .nav-link:hover { color: white !important; }
+        
+        .btn-nav { padding: 10px 24px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block; }
+        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.15); }
+        .btn-nav-outline:hover { color: white; border-color: var(--primary); }
+        .btn-nav-primary { background: var(--primary); color: white; border: 2px solid var(--primary); }
+        .btn-nav-primary:hover { background: #c73a52; color: white; }
+        
+        .page-header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 40px 0; color: white; }
+        .page-header h1 { font-weight: 800; }
+        .page-header p { color: rgba(255,255,255,0.7); }
+        
+        .cart-item { background: white; border-radius: 16px; padding: 20px; border: 1px solid #eef2f7; margin-bottom: 15px; transition: 0.3s; }
+        .cart-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .cart-item img { width: 80px; height: 80px; object-fit: contain; background: #f8f9fa; border-radius: 10px; padding: 10px; }
+        .cart-item .item-name { font-weight: 700; }
+        .cart-item .item-price { font-weight: 700; color: var(--primary); }
+        .cart-item .quantity-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #eef2f7; background: white; transition: 0.3s; }
+        .cart-item .quantity-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .cart-item .remove-btn { color: #dc3545; background: none; border: none; transition: 0.3s; }
+        .cart-item .remove-btn:hover { transform: scale(1.2); }
+        
+        .cart-summary { background: white; border-radius: 16px; padding: 30px; border: 1px solid #eef2f7; position: sticky; top: 20px; }
+        .cart-summary .total { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .cart-summary .btn-checkout { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; width: 100%; transition: 0.3s; }
+        .cart-summary .btn-checkout:hover { background: #c73a52; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233,69,96,0.3); }
+        .cart-summary .btn-continue { color: var(--primary); text-decoration: none; font-weight: 600; }
+        
+        .empty-cart { text-align: center; padding: 60px 0; }
+        .empty-cart i { font-size: 4rem; color: #ccc; }
+        .empty-cart h3 { font-weight: 700; margin: 20px 0 10px; }
+        .empty-cart p { color: #6c757d; }
+        .empty-cart .btn-shop { background: var(--primary); color: white; padding: 12px 40px; border-radius: 12px; text-decoration: none; font-weight: 600; display: inline-block; }
+        .empty-cart .btn-shop:hover { background: #c73a52; }
+        
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 30px 0; margin-top: 50px; }
+        
+        @media (max-width: 768px) { .cart-item { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK<span>Phone</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
+                <li class="nav-item" id="navUser"></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HEADER PAGE -->
+<section class="page-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1><i class="bi bi-cart"></i> Mon panier</h1>
+                <p>Vérifiez vos articles avant de valider la commande</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTENU -->
+<section class="container py-4" id="cartContainer">
+    <!-- Panier chargé par JS -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p class="text-center mb-0">&copy; 2026 NK Phone — Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isLoggedIn() {
+    return !!localStorage.getItem('user_uid');
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+function updateNav() {
+    const nav = document.getElementById('navUser');
+    if (!nav) return;
+    
+    if (isLoggedIn()) {
+        const nom = localStorage.getItem('user_nom') || 'Compte';
+        nav.innerHTML = `
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle"></i> ${nom}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil</a></li>
+                    <li><a class="dropdown-item" href="mes-commandes.html"><i class="bi bi-clock-history"></i> Mes commandes</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                </ul>
+            </div>
+        `;
+    } else {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-nav btn-nav-outline" href="../login.html">Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html">Inscription</a>
+            </div>
+        `;
+    }
+}
+
+auth.onAuthStateChanged(updateNav);
+updateNav();
+
+// =============================================
+// 🛒 PANIER
+// =============================================
+
+let cartItems = [];
+
+async function loadCart() {
+    const container = document.getElementById('cartContainer');
+    
+    if (!isLoggedIn()) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <i class="bi bi-person"></i>
+                <h3>Connectez-vous</h3>
+                <p>Veuillez vous connecter pour voir votre panier</p>
+                <a href="../login.html" class="btn-shop">Se connecter</a>
+            </div>
+        `;
+        return;
+    }
+    
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const doc = await db.collection('cart').doc(`panier_${userId}`).get();
+        
+        if (!doc.exists || !doc.data().items || doc.data().items.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <i class="bi bi-cart"></i>
+                    <h3>Votre panier est vide</h3>
+                    <p>Découvrez nos produits et remplissez votre panier</p>
+                    <a href="catalogue.html" class="btn-shop">Voir le catalogue</a>
+                </div>
+            `;
+            return;
+        }
+        
+        const data = doc.data();
+        cartItems = data.items || [];
+        
+        let html = `<div class="row">`;
+        html += `<div class="col-lg-8">`;
+        
+        cartItems.forEach((item, index) => {
+            const image = item.image || 'https://via.placeholder.com/80?text=NK';
+            html += `
+                <div class="cart-item d-flex align-items-center gap-3">
+                    <img src="${image}" alt="${item.nom}" onerror="this.src='https://via.placeholder.com/80?text=NK'">
+                    <div class="flex-grow-1">
+                        <div class="item-name">${item.nom}</div>
+                        <div class="item-price">${item.prix} FCFA</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                        <span class="fw-bold">${item.quantite}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                    </div>
+                    <div class="fw-bold">${(item.prix * item.quantite).toLocaleString('fr-FR')} FCFA</div>
+                    <button class="remove-btn" onclick="removeItem(${index})"><i class="bi bi-trash"></i></button>
+                </div>
+            `;
+        });
+        
+        html += `</div>`;
+        
+        // Résumé
+        const total = cartItems.reduce((sum, item) => sum + (item.prix * item.quantite), 0);
+        html += `
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h5 class="fw-bold mb-3">Résumé du panier</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Sous-total</span>
+                        <span>${total.toLocaleString('fr-FR')} FCFA</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Livraison</span>
+                        <span class="text-success">Gratuite</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fw-bold">Total</span>
+                        <span class="total">${total.toLocaleString('fr-FR')} FCFA</span>
+                    </div>
+                    <a href="checkout.html" class="btn-checkout">
+                        <i class="bi bi-check-circle"></i> Valider la commande
+                    </a>
+                    <div class="text-center mt-2">
+                        <a href="catalogue.html" class="btn-continue">
+                            <i class="bi bi-arrow-left"></i> Continuer mes achats
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        html += `</div>`;
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        container.innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                <h5 class="mt-3">Erreur de chargement</h5>
+                <button class="btn btn-sm btn-primary mt-2" onclick="loadCart()">Réessayer</button>
+            </div>
+        `;
+    }
+}
+
+// =============================================
+// 🛒 ACTIONS PANIER
+// =============================================
+
+async function updateQuantity(index, delta) {
+    const newQty = cartItems[index].quantite + delta;
+    if (newQty < 1) return;
+
+    const stock = Number(cartItems[index].stock) || 0;
+    if (delta > 0 && stock > 0 && newQty > stock) {
+        alert('⚠️ Stock maximum atteint : ' + stock + ' unité(s) disponible(s).');
+        return;
+    }
+
+    cartItems[index].quantite = newQty;
+    await saveCart();
+    loadCart();
+}
+
+async function removeItem(index) {
+    cartItems.splice(index, 1);
+    await saveCart();
+    loadCart();
+}
+
+async function saveCart() {
+    try {
+        const userId = localStorage.getItem('user_uid');
+        await db.collection('cart').doc(`panier_${userId}`).set({
+            userId: userId,
+            items: cartItems,
+            total: cartItems.reduce((sum, item) => sum + (item.prix * item.quantite), 0),
+            dateModification: new Date().toISOString()
+        });
+    } catch (error) {
+        console.error('Erreur:', error);
+    }
+}
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+loadCart();
+</script>
+
+</body>
+</html>

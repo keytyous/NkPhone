@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail produit - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fa; }
+        
+        .navbar { background: #1a1a2e !important; padding: 12px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: white !important; }
+        .navbar-brand i { color: #e94560; margin-right: 8px; }
+        .nav-link { color: rgba(255,255,255,0.7) !important; font-weight: 500; padding: 8px 16px !important; transition: 0.3s; }
+        .nav-link:hover { color: white !important; }
+        .nav-link i { margin-right: 5px; }
+        
+        .btn-nav { padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.2); }
+        .btn-nav-outline:hover { color: white; border-color: white; }
+        .btn-nav-primary { background: #e94560; color: white; border: 2px solid #e94560; }
+        .btn-nav-primary:hover { background: #c73a52; border-color: #c73a52; color: white; }
+        
+        .product-detail { background: white; border-radius: 16px; padding: 30px; border: 1px solid #eef2f7; }
+        .product-detail img { width: 100%; max-height: 400px; object-fit: contain; padding: 20px; background: #f8f9fa; border-radius: 12px; }
+        .product-detail .price { font-size: 2rem; font-weight: 700; color: #e94560; }
+        .product-detail .old-price { text-decoration: line-through; color: #999; font-size: 1.2rem; margin-left: 10px; }
+        .product-detail .btn-add { background: #e94560; color: white; border: none; border-radius: 8px; padding: 12px 30px; font-weight: 600; transition: 0.3s; }
+        .product-detail .btn-add:hover { background: #c73a52; }
+        
+        .btn-back { background: none; border: none; color: #6c757d; font-size: 1.2rem; transition: 0.3s; }
+        .btn-back:hover { color: #e94560; }
+        
+        footer { background: #1a1a2e; color: rgba(255,255,255,0.7); padding: 30px 0 20px; margin-top: 50px; }
+        footer h5 { color: white; font-weight: 600; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        footer a:hover { color: white; }
+        
+        @media (max-width: 768px) { .product-detail .price { font-size: 1.5rem; } }
+
+        /* Bouton panier flottant */
+        .fab-cart { position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: #e94560; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 24px rgba(233,69,96,0.45); z-index: 1500; text-decoration: none; transition: 0.25s; }
+        .fab-cart:hover { background: #c73a52; color: #fff; transform: translateY(-3px); }
+        .fab-cart-badge { position: absolute; top: -4px; left: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 50px; background: #1a1a2e; color: #fff; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+        .fab-cart-badge.empty { display: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK Phone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
+                <li class="nav-item" id="navUser"></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-4">
+    <button class="btn-back mb-3" onclick="history.back()"><i class="bi bi-arrow-left"></i> Retour</button>
+    
+    <div class="product-detail" id="productContainer">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+            <p class="mt-2">Chargement du produit...</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-phone"></i> NK Phone</h5>
+                <p>La référence des téléphones en Afrique francophone.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0">&copy; 2026 NK Phone — Tous droits réservés</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function isLoggedIn() { return !!localStorage.getItem('user_uid'); }
+
+function updateNav() {
+    const nav = document.getElementById('navUser');
+    if (!nav) return;
+    
+    if (isLoggedIn()) {
+        nav.innerHTML = `
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                    <i class="bi bi-person-circle"></i> ${localStorage.getItem('user_nom') || 'Compte'}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                </ul>
+            </div>
+        `;
+    } else {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-nav btn-nav-outline" href="../login.html">Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html">Inscription</a>
+            </div>
+        `;
+    }
+}
+
+function logout() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+auth.onAuthStateChanged(updateNav);
+updateNav();
+
+// Récupérer l'ID du produit dans l'URL
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('id');
+let currentProduct = null;
+
+async function loadProduct() {
+    if (!productId) {
+        document.getElementById('productContainer').innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-warning"></i>
+                <p class="text-muted">Produit non trouvé</p>
+                <a href="catalogue.html" class="btn btn-primary">Voir le catalogue</a>
+            </div>
+        `;
+        return;
+    }
+    
+    try {
+        const doc = await db.collection('products').doc(productId).get();
+        if (!doc.exists) {
+            document.getElementById('productContainer').innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-exclamation-circle display-1 text-warning"></i>
+                    <p class="text-muted">Produit non trouvé</p>
+                    <a href="catalogue.html" class="btn btn-primary">Voir le catalogue</a>
+                </div>
+            `;
+            return;
+        }
+        
+        const p = doc.data();
+        currentProduct = { id: productId, ...p };
+        const image = p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/400x400?text=NK+Phone';
+        
+        document.getElementById('productContainer').innerHTML = `
+            <div class="row">
+                <div class="col-md-5">
+                    <img src="${image}" alt="${p.nom}" onerror="this.src='https://via.placeholder.com/400x400?text=NK+Phone'">
+                </div>
+                <div class="col-md-7">
+                    <span class="badge ${p.type === 'telephone' ? 'bg-primary' : 'bg-success'} mb-2">${p.type}</span>
+                    <h1 class="mb-2">${p.nom}</h1>
+                    <p class="text-muted"><i class="bi bi-tag"></i> ${p.marque || 'Sans marque'}</p>
+                    <p>${p.description || 'Aucune description disponible'}</p>
+                    <div class="price">
+                        ${p.prix} FCFA
+                        ${p.prixPromo ? `<span class="old-price">${p.prixPromo} FCFA</span>` : ''}
+                    </div>
+                    <p class="mt-2"><i class="bi bi-box"></i> Stock : ${p.stock || 0}</p>
+                    <div class="d-flex gap-2 mt-3 flex-wrap align-items-center">
+                        <input type="number" id="quantity" value="1" min="1" max="${p.stock || 0}" class="form-control" style="width:80px;">
+                        <button class="btn-add" onclick="addToCart('${productId}')">
+                            <i class="bi bi-cart-plus"></i> Ajouter au panier
+                        </button>
+                        <button class="btn btn-dark" style="border-radius:8px;padding:12px 30px;font-weight:600;" onclick="buyNow('${productId}')">
+                            <i class="bi bi-lightning-charge-fill"></i> Acheter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        document.getElementById('productContainer').innerHTML = `
+            <div class="text-center py-5">
+                <p class="text-danger">❌ Erreur de chargement</p>
+            </div>
+        `;
+    }
+}
+
+async function addToCart(productId, silent) {
+    if (!isLoggedIn()) {
+        alert('Veuillez vous connecter pour ajouter au panier');
+        window.location.href = '../login.html';
+        return false;
+    }
+    if (!currentProduct) return false;
+
+    const quantity = parseInt(document.getElementById('quantity').value) || 1;
+    const stockDispo = Number(currentProduct.stock) || 0;
+    if (stockDispo <= 0) { alert('❌ Ce produit est en rupture de stock.'); return false; }
+
+    const btn = document.querySelector('.btn-add');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Ajout...'; }
+    let ok = false;
+
+    try {
+        const userId = localStorage.getItem('user_uid');
+        const cartRef = db.collection('cart').doc(`panier_${userId}`);
+        const doc = await cartRef.get();
+
+        let items = (doc.exists && doc.data().items) ? doc.data().items : [];
+        const existing = items.find(i => i.productId === productId);
+        const dejaAuPanier = existing ? existing.quantite : 0;
+
+        if (dejaAuPanier + quantity > stockDispo) {
+            alert('⚠️ Stock insuffisant : il ne reste que ' + stockDispo + ' unité(s)' + (dejaAuPanier ? ' (dont ' + dejaAuPanier + ' déjà dans votre panier)' : '') + '.');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-cart-plus"></i> Ajouter au panier'; }
+            return false;
+        }
+
+        if (existing) {
+            existing.quantite += quantity;
+            existing.stock = stockDispo;
+        } else {
+            items.push({
+                productId: currentProduct.id,
+                nom: currentProduct.nom,
+                prix: currentProduct.prix,
+                quantite: quantity,
+                stock: stockDispo,
+                image: currentProduct.images && currentProduct.images[0] ? currentProduct.images[0] : ''
+            });
+        }
+
+        const total = items.reduce((sum, i) => sum + (i.prix * i.quantite), 0);
+        await cartRef.set({
+            userId: userId,
+            items: items,
+            total: total,
+            dateModification: new Date().toISOString()
+        });
+        ok = true;
+        if (!silent) alert(`🛒 ${quantity} produit(s) ajouté(s) au panier !`);
+    } catch (error) {
+        console.error('Erreur:', error);
+        alert('❌ Erreur lors de l\'ajout au panier');
+    }
+
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-cart-plus"></i> Ajouter au panier'; }
+    return ok;
+}
+
+// Achat direct : ajoute au panier puis va au paiement
+async function buyNow(productId) {
+    const ok = await addToCart(productId, true);
+    if (ok) window.location.href = 'checkout.html';
+}
+
+loadProduct();
+</script>
+
+<a href="cart.html" class="fab-cart" title="Voir le panier" aria-label="Panier">
+    <i class="bi bi-cart-fill"></i>
+    <span class="fab-cart-badge empty" id="fabCartCount">0</span>
+</a>
+
+<script>
+(function () {
+    async function refreshFabCart() {
+        try {
+            const badge = document.getElementById('fabCartCount');
+            if (!badge) return;
+            const uid = localStorage.getItem('user_uid');
+            if (!uid) { badge.textContent = '0'; badge.classList.add('empty'); return; }
+            const d = await firebase.firestore().collection('cart').doc('panier_' + uid).get();
+            const n = (d.exists && d.data().items) ? d.data().items.reduce((s, i) => s + i.quantite, 0) : 0;
+            badge.textContent = n;
+            badge.classList.toggle('empty', n === 0);
+        } catch (e) { console.error(e); }
+    }
+    document.addEventListener('DOMContentLoaded', refreshFabCart);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier - NK Phone</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; }
+
+        .navbar { background: #1a1a2e !important; padding: 12px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: white !important; }
+        .navbar-brand i { color: #e94560; margin-right: 8px; }
+        .nav-link { color: rgba(255,255,255,0.7) !important; font-weight: 500; padding: 8px 16px !important; transition: 0.3s; }
+        .nav-link:hover { color: white !important; }
+        .nav-link i { margin-right: 5px; }
+
+        .btn-nav { padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-nav-outline { color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.2); }
+        .btn-nav-outline:hover { color: white; border-color: white; }
+        .btn-nav-primary { background: #e94560; color: white; border: 2px solid #e94560; }
+        .btn-nav-primary:hover { background: #c73a52; border-color: #c73a52; color: white; }
+
+        .cart-item { background: white; border-radius: 16px; padding: 16px; border: 1px solid #eef2f7; margin-bottom: 15px; }
+        .cart-item img { width: 90px; height: 90px; object-fit: contain; background: #f8f9fa; border-radius: 10px; padding: 8px; }
+        .cart-item .nom { font-weight: 600; }
+        .cart-item .marque { color: #6c757d; font-size: 0.85rem; }
+        .cart-item .prix-unit { color: #6c757d; font-size: 0.9rem; }
+        .cart-item .sous-total { font-weight: 700; color: #e94560; font-size: 1.1rem; }
+
+        .qty-control { display: inline-flex; align-items: center; border: 1px solid #eef2f7; border-radius: 8px; overflow: hidden; }
+        .qty-control button { background: #f8f9fa; border: none; width: 32px; height: 32px; font-weight: 700; color: #1a1a2e; }
+        .qty-control button:hover { background: #e94560; color: white; }
+        .qty-control input { width: 44px; text-align: center; border: none; height: 32px; }
+
+        .summary-card { background: white; border-radius: 16px; padding: 25px; border: 1px solid #eef2f7; position: sticky; top: 20px; }
+        .summary-card .total-line { display: flex; justify-content: space-between; margin-bottom: 12px; }
+        .summary-card .total-final { font-size: 1.4rem; font-weight: 700; color: #e94560; }
+        .btn-checkout { background: #25D366; color: white; border: none; border-radius: 10px; padding: 14px; font-weight: 600; width: 100%; transition: 0.3s; }
+        .btn-checkout:hover { background: #1da851; color: white; }
+        .btn-checkout:disabled { opacity: 0.7; }
+        .btn-remove { background: none; border: none; color: #adb5bd; font-size: 1.1rem; transition: 0.3s; }
+        .btn-remove:hover { color: #dc3545; }
+
+        .btn-back { background: none; border: none; color: #6c757d; font-size: 1.2rem; transition: 0.3s; text-decoration: none; }
+        .btn-back:hover { color: #e94560; }
+
+        footer { background: #1a1a2e; color: rgba(255,255,255,0.7); padding: 30px 0 20px; margin-top: 50px; }
+        footer h5 { color: white; font-weight: 600; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        footer a:hover { color: white; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="../index.html"><i class="bi bi-phone"></i> NK Phone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="catalogue.html"><i class="bi bi-grid"></i> Catalogue</a></li>
+                <li class="nav-item" id="navUser"></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-4">
+    <a href="catalogue.html" class="btn-back mb-3 d-inline-block"><i class="bi bi-arrow-left"></i> Continuer mes achats</a>
+    <h2 class="mb-4">🛒 Mon panier</h2>
+
+    <div class="row">
+        <!-- Liste des articles -->
+        <div class="col-lg-8">
+            <div id="cartContainer"></div>
+        </div>
+
+        <!-- Récapitulatif -->
+        <div class="col-lg-4">
+            <div class="summary-card" id="cartSummary">
+                <h5 class="mb-3">Récapitulatif</h5>
+                <div class="total-line">
+                    <span>Articles (<span id="cartCountText">0</span>)</span>
+                    <span id="cartSubtotal">0 €</span>
+                </div>
+                <div class="total-line">
+                    <span>Livraison</span>
+                    <span class="text-muted">À convenir</span>
+                </div>
+                <hr>
+                <div class="total-line total-final">
+                    <span>Total</span>
+                    <span id="cartTotal">0 €</span>
+                </div>
+                <button class="btn-checkout mt-3" id="checkoutBtn" onclick="passerCommande()">
+                    <i class="bi bi-whatsapp"></i> Commander via WhatsApp
+                </button>
+                <button class="btn btn-link text-muted w-100 mt-2 text-decoration-none" onclick="viderPanier()">
+                    <i class="bi bi-trash"></i> Vider le panier
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-phone"></i> NK Phone</h5>
+                <p>La référence des téléphones en Afrique francophone.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0">&copy; 2026 NK Phone — Tous droits réservés</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/cart.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 👤 NAVIGATION
+// =============================================
+
+function isLoggedIn() { return !!localStorage.getItem('user_uid'); }
+function isAdmin() { return localStorage.getItem('user_role') === 'admin'; }
+
+function logout() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+function updateNav() {
+    const nav = document.getElementById('navUser');
+    if (!nav) return;
+
+    if (isLoggedIn()) {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="nav-link" href="panier.html"><i class="bi bi-cart"></i> <span class="badge bg-danger cart-count">0</span></a>
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> ${localStorage.getItem('user_nom') || 'Compte'}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        ${isAdmin() ? '<li><a class="dropdown-item" href="../dashboard.html"><i class="bi bi-gear"></i> Admin</a></li><li><hr class="dropdown-divider"></li>' : ''}
+                        <li><a class="dropdown-item" href="mes-commandes.html"><i class="bi bi-clock-history"></i> Mes commandes</a></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    } else {
+        nav.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-nav btn-nav-outline" href="../login.html"><i class="bi bi-box-arrow-in-right"></i> Connexion</a>
+                <a class="btn btn-nav btn-nav-primary" href="../register.html"><i class="bi bi-person-plus"></i> Inscription</a>
+            </div>
+        `;
+    }
+    if (typeof Cart !== 'undefined') Cart.updateBadge();
+}
+
+auth.onAuthStateChanged(updateNav);
+updateNav();
+
+// =============================================
+// 🛒 AFFICHAGE DU PANIER
+// =============================================
+
+function renderCart() {
+    const items = Cart.items();
+    const container = document.getElementById('cartContainer');
+    const summary = document.getElementById('cartSummary');
+
+    if (items.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-5 bg-white" style="border-radius:16px; border:1px solid #eef2f7;">
+                <i class="bi bi-cart-x display-1 text-muted"></i>
+                <p class="text-muted mt-3">Votre panier est vide</p>
+                <a href="catalogue.html" class="btn btn-nav btn-nav-primary" style="background:#e94560; color:white;">
+                    <i class="bi bi-grid"></i> Voir le catalogue
+                </a>
+            </div>
+        `;
+        summary.style.display = 'none';
+        return;
+    }
+
+    summary.style.display = '';
+    let html = '';
+    items.forEach(i => {
+        const image = i.image || 'https://via.placeholder.com/90?text=NK';
+        const sousTotal = i.prix * i.quantite;
+        html += `
+            <div class="cart-item">
+                <div class="row align-items-center g-3">
+                    <div class="col-auto">
+                        <img src="${image}" alt="${i.nom}" onerror="this.src='https://via.placeholder.com/90?text=NK'">
+                    </div>
+                    <div class="col">
+                        <div class="nom">${i.nom}</div>
+                        <div class="marque"><i class="bi bi-tag"></i> ${i.marque || 'Sans marque'}</div>
+                        <div class="prix-unit">${i.prix} € l'unité</div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="qty-control">
+                            <button onclick="changeQty('${i.id}', -1)">−</button>
+                            <input type="number" value="${i.quantite}" min="1" onchange="setQty('${i.id}', this.value)">
+                            <button onclick="changeQty('${i.id}', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="col-auto text-end" style="min-width:90px;">
+                        <div class="sous-total">${sousTotal} €</div>
+                        <button class="btn-remove mt-1" onclick="removeItem('${i.id}')" title="Retirer">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+
+    document.getElementById('cartCountText').textContent = Cart.count();
+    document.getElementById('cartSubtotal').textContent = Cart.total() + ' €';
+    document.getElementById('cartTotal').textContent = Cart.total() + ' €';
+}
+
+function changeQty(id, delta) {
+    const it = Cart.items().find(x => x.id === id);
+    if (!it) return;
+    Cart.updateQty(id, it.quantite + delta);
+    renderCart();
+}
+
+function setQty(id, val) {
+    const q = parseInt(val) || 1;
+    Cart.updateQty(id, q);
+    renderCart();
+}
+
+function removeItem(id) {
+    Cart.remove(id);
+    renderCart();
+    showToast('Article retiré', 'info');
+}
+
+function viderPanier() {
+    if (Cart.items().length === 0) return;
+    if (!confirm('Vider tout le panier ?')) return;
+    Cart.clear();
+    renderCart();
+    showToast('Panier vidé', 'info');
+}
+
+// =============================================
+// ✅ PASSER LA COMMANDE
+// =============================================
+
+async function passerCommande() {
+    if (!isLoggedIn()) {
+        showToast('Connectez-vous pour commander', 'warning');
+        setTimeout(() => window.location.href = '../login.html', 1200);
+        return;
+    }
+
+    const items = Cart.items();
+    if (items.length === 0) {
+        showToast('Votre panier est vide', 'warning');
+        return;
+    }
+
+    const btn = document.getElementById('checkoutBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Traitement...';
+
+    try {
+        // 🔒 Sécurité : on RE-LIT les prix et le stock depuis Firestore,
+        // on ne fait jamais confiance aux montants stockés côté client.
+        const articles = [];
+        let total = 0;
+        const erreurs = [];
+
+        for (const item of items) {
+            const doc = await db.collection('products').doc(item.id).get();
+            if (!doc.exists) { erreurs.push(item.nom + " n'existe plus"); continue; }
+            const p = doc.data();
+            if (p.estActif === false) { erreurs.push(item.nom + " n'est plus en vente"); continue; }
+            if ((p.stock || 0) < item.quantite) {
+                erreurs.push(item.nom + ' : stock insuffisant (' + (p.stock || 0) + ' dispo)');
+                continue;
+            }
+            const prix = Number(p.prix) || 0;
+            const sousTotal = prix * item.quantite;
+            total += sousTotal;
+            articles.push({ id: item.id, nom: p.nom, prix: prix, quantite: item.quantite, sousTotal: sousTotal });
+        }
+
+        if (erreurs.length > 0) {
+            showToast(erreurs[0], 'danger');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-whatsapp"></i> Commander via WhatsApp';
+            return;
+        }
+
+        // Infos client (téléphone lu depuis Firestore)
+        const uid = localStorage.getItem('user_uid');
+        const userDoc = await db.collection('users').doc(uid).get();
+        const u = userDoc.exists ? userDoc.data() : {};
+
+        // Créer la commande dans Firestore
+        const orderRef = await db.collection('orders').add({
+            clientId: uid,
+            clientNom: u.nom || localStorage.getItem('user_nom') || '',
+            clientEmail: u.email || localStorage.getItem('user_email') || '',
+            clientTelephone: u.telephone || '',
+            articles: articles,
+            total: total,
+            statut: 'en_attente',
+            dateCreation: new Date().toISOString()
+        });
+
+        // Construire le message WhatsApp
+        let msg = "Bonjour NK Phone, je souhaite commander :\n\n";
+        articles.forEach(a => {
+            msg += "• " + a.quantite + " × " + a.nom + " — " + a.sousTotal + " €\n";
+        });
+        msg += "\nTotal : " + total + " €\n";
+        msg += "Commande n° " + orderRef.id + "\n";
+        msg += "Client : " + (u.nom || '');
+        if (u.telephone) msg += " (" + u.telephone + ")";
+
+        const waUrl = "https://wa.me/" + SHOP_WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+        Cart.clear();
+        afficherConfirmation(orderRef.id, waUrl);
+
+    } catch (error) {
+        console.error('Erreur commande:', error);
+        showToast('Erreur lors de la commande. Réessayez.', 'danger');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-whatsapp"></i> Commander via WhatsApp';
+    }
+}
+
+function afficherConfirmation(orderId, waUrl) {
+    document.getElementById('cartSummary').style.display = 'none';
+    document.getElementById('cartContainer').innerHTML = `
+        <div class="text-center py-5 bg-white" style="border-radius:16px; border:1px solid #eef2f7;">
+            <i class="bi bi-check-circle-fill display-1" style="color:#25D366;"></i>
+            <h4 class="mt-3">Commande enregistrée !</h4>
+            <p class="text-muted">Votre commande <strong>n° ${orderId}</strong> a bien été créée.<br>
+            Finalisez-la en envoyant le message WhatsApp à la boutique.</p>
+            <a href="${waUrl}" target="_blank" class="btn-checkout d-inline-block mt-2" style="width:auto; padding:14px 30px; text-decoration:none;">
+                <i class="bi bi-whatsapp"></i> Envoyer sur WhatsApp
+            </a>
+            <div class="mt-3">
+                <a href="catalogue.html" class="btn-back"><i class="bi bi-arrow-left"></i> Retour au catalogue</a>
+            </div>
+        </div>
+    `;
+    // Ouverture automatique de WhatsApp
+    window.open(waUrl, '_blank');
+}
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+renderCart();
+</script>
+
+</body>
+</html>

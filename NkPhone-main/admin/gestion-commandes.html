@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commandes - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #e94560; --dark: #1a1a2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        .sidebar {
+            background: var(--dark);
+            min-height: 100vh;
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+        }
+        .sidebar .logo {
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 0 24px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logo i { color: var(--primary); margin-right: 10px; }
+        .sidebar .logo span { color: var(--primary); }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.5);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            border-left: 3px solid transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .sidebar .nav-link:hover { color: white; background: rgba(255,255,255,0.04); }
+        .sidebar .nav-link.active {
+            color: white;
+            border-left-color: var(--primary);
+            background: rgba(233,69,96,0.08);
+        }
+        .sidebar .nav-link i { font-size: 1.2rem; width: 24px; }
+        .sidebar .nav-link .badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 50px;
+            margin-left: auto;
+        }
+        .sidebar .divider { border-color: rgba(255,255,255,0.05); margin: 15px 24px; }
+        .sidebar .logout {
+            color: rgba(255,255,255,0.3);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar .logout:hover { color: #dc3545; }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .page-header h2 { font-weight: 800; }
+        .page-header p { color: #6c757d; margin: 0; }
+        
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #eef2f7;
+            overflow: hidden;
+        }
+        .table-card .card-body { padding: 0; }
+        .table-card table { margin: 0; }
+        .table-card th {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 20px;
+            border-bottom: 2px solid #eef2f7;
+        }
+        .table-card td { padding: 12px 20px; vertical-align: middle; }
+        .table-card tr:hover { background: #f8f9fa; }
+        
+        .status-badge {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-badge.pending { background: #fff3cd; color: #856404; }
+        .status-badge.processing { background: #cce5ff; color: #004085; }
+        .status-badge.shipped { background: #d4edda; color: #155724; }
+        .status-badge.delivered { background: #198754; color: white; }
+        .status-badge.cancelled { background: #f8d7da; color: #721c24; }
+        
+        .btn-action {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-action.view { background: #e9ecef; color: #495057; }
+        .btn-action.view:hover { background: #0d6efd; color: white; }
+        .btn-action.validate { background: #d4edda; color: #198754; }
+        .btn-action.validate:hover { background: #198754; color: white; }
+        .btn-action.cancel { background: #f8d7da; color: #dc3545; }
+        .btn-action.cancel:hover { background: #dc3545; color: white; }
+        
+        .filter-btn {
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 2px solid #eef2f7;
+            background: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .filter-btn:hover { border-color: var(--primary); }
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) { .sidebar { min-height: auto; } }
+
+        /* Fenêtre détail commande */
+        .order-modal { position: fixed; inset: 0; background: rgba(15,18,30,0.55); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 16px; }
+        .order-modal.show { display: flex; }
+        .order-modal-card { background: #fff; border-radius: 18px; max-width: 560px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
+        .omhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid #eef2f7; position: sticky; top: 0; background: #fff; font-weight: 700; }
+        .omclose { background: none; border: none; font-size: 1.6rem; line-height: 1; color: #adb5bd; cursor: pointer; }
+        .omclose:hover { color: #e94560; }
+        .ombody { padding: 18px 22px 22px; }
+        .om-badge { padding: 4px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+        .om-badge.pending { background: #fff3cd; color: #856404; }
+        .om-badge.processing { background: #cce5ff; color: #004085; }
+        .om-badge.delivered { background: #198754; color: #fff; }
+        .om-badge.cancelled { background: #f8d7da; color: #721c24; }
+        .om-section { margin-top: 16px; }
+        .om-section h6 { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6c757d; margin-bottom: 6px; }
+        .om-section .val { color: #1a1a2e; font-size: 0.95rem; }
+        .om-table { width: 100%; font-size: 0.9rem; margin-top: 4px; }
+        .om-table th { text-align: left; color: #6c757d; font-weight: 600; border-bottom: 1px solid #eef2f7; padding: 6px 4px; }
+        .om-table td { padding: 8px 4px; border-bottom: 1px solid #f4f6f9; }
+        .om-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; color: #e94560; padding-top: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- ===== SIDEBAR ===== -->
+        <div class="col-md-2 sidebar d-none d-md-block">
+            <div class="logo"><i class="bi bi-phone"></i> NK<span>Phone</span></div>
+            
+            <a href="../dashboard.html" class="nav-link">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="products.html" class="nav-link">
+                <i class="bi bi-box"></i> Produits
+            </a>
+            <a href="gestion-commandes.html" class="nav-link active">
+                <i class="bi bi-cart"></i> Commandes
+                <span class="badge" id="orderBadge">0</span>
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Clients
+            </a>
+            
+            <hr class="divider">
+            
+            <a href="settings.html" class="nav-link">
+                <i class="bi bi-gear"></i> Paramètres
+            </a>
+            <a href="#" class="logout" onclick="logoutUser()">
+                <i class="bi bi-box-arrow-right"></i> Déconnexion
+            </a>
+        </div>
+        
+        <!-- ===== MAIN ===== -->
+        <div class="col-md-10 p-4">
+            <div class="page-header">
+                <div>
+                    <h2><i class="bi bi-cart"></i> Commandes</h2>
+                    <p>Gérez toutes les commandes de vos clients</p>
+                </div>
+            </div>
+            
+            <!-- Filtres -->
+            <div class="d-flex gap-2 flex-wrap mb-3">
+                <button class="filter-btn active" onclick="filterOrders('all')">Toutes</button>
+                <button class="filter-btn" onclick="filterOrders('en_attente')">⏳ En attente</button>
+                <button class="filter-btn" onclick="filterOrders('validee')">✅ Validée</button>
+                <button class="filter-btn" onclick="filterOrders('livree')">📦 Livrée</button>
+                <button class="filter-btn" onclick="filterOrders('annulee')">❌ Annulée</button>
+            </div>
+            
+            <!-- Tableau -->
+            <div class="table-card">
+                <div class="card-body">
+                    <div id="ordersList">
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Chargement des commandes...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="order-modal" id="orderModal" onclick="if(event.target===this) closeOrderModal()">
+    <div class="order-modal-card">
+        <div class="omhead"><span>Détail de la commande</span><button class="omclose" onclick="closeOrderModal()">&times;</button></div>
+        <div class="ombody" id="orderModalBody"></div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// =============================================
+// 🔥 CONFIG
+// =============================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyASC-YfEPwVYDPCmqD-o33rK6kaZebhc6M",
+    authDomain: "nk-phone-c9773.firebaseapp.com",
+    projectId: "nk-phone-c9773",
+    storageBucket: "nk-phone-c9773.appspot.com",
+    messagingSenderId: "340621069828",
+    appId: "1:340621069828:web:a008761d2fa9af5fdc6f51"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// =============================================
+// 🔐 AUTH
+// =============================================
+
+function isAdmin() {
+    return localStorage.getItem('user_role') === 'admin';
+}
+
+function logoutUser() {
+    auth.signOut();
+    localStorage.clear();
+    window.location.href = '../login.html';
+}
+
+if (!isAdmin()) {
+    window.location.href = '../login.html';
+}
+
+// =============================================
+// 📦 COMMANDES
+// =============================================
+
+let allOrders = [];
+
+async function loadOrders(filter = 'all') {
+    try {
+        let query = db.collection('orders').orderBy('dateCommande', 'desc');
+        const snapshot = await query.get();
+        
+        const container = document.getElementById('ordersList');
+        
+        if (snapshot.empty) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-2">Aucune commande pour le moment</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let orders = [];
+        snapshot.forEach(doc => {
+            orders.push({ id: doc.id, ...doc.data() });
+        });
+        allOrders = orders;
+        
+        // Filtrer
+        let filtered = orders;
+        if (filter !== 'all') {
+            filtered = orders.filter(o => o.statut === filter);
+        }
+        
+        // Mettre à jour le badge
+        const pending = orders.filter(o => o.statut === 'en_attente').length;
+        document.getElementById('orderBadge').textContent = pending;
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-search display-1 text-muted"></i>
+                    <p class="text-muted mt-2">Aucune commande ${filter !== 'all' ? 'avec ce statut' : ''}</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = `
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Client</th>
+                            <th>Total</th>
+                            <th>Articles</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        filtered.forEach(o => {
+            const statusLabels = {
+                'en_attente': 'En attente',
+                'validee': 'Validée',
+                'livree': 'Livrée',
+                'annulee': 'Annulée'
+            };
+            const statusClass = {
+                'en_attente': 'pending',
+                'validee': 'processing',
+                'livree': 'delivered',
+                'annulee': 'cancelled'
+            }[o.statut] || 'pending';
+            
+            const totalArticles = o.produits ? o.produits.reduce((sum, p) => sum + p.quantite, 0) : 0;
+            const date = o.dateCommande ? new Date(o.dateCommande).toLocaleDateString('fr-FR') : 'N/A';
+            
+            html += `
+                <tr>
+                    <td><strong>${o.reference || 'N/A'}</strong></td>
+                    <td>${o.client?.nom || 'N/A'}</td>
+                    <td><strong>${o.montantTotal || 0} FCFA</strong></td>
+                    <td>${totalArticles} article${totalArticles > 1 ? 's' : ''}</td>
+                    <td><span class="status-badge ${statusClass}">${statusLabels[o.statut] || o.statut}</span></td>
+                    <td>${date}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <button class="btn-action view" onclick="viewOrder('${o.id}')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            ${o.statut === 'en_attente' ? `
+                                <button class="btn-action validate" onclick="validateOrder('${o.id}')" title="Valider (décrémente le stock)">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                                <button class="btn-action cancel" onclick="cancelOrder('${o.id}')" title="Annuler">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            ` : ''}
+                            ${o.statut === 'validee' ? `
+                                <button class="btn-action validate" onclick="deliverOrder('${o.id}')" title="Marquer livrée">
+                                    <i class="bi bi-truck"></i>
+                                </button>
+                                <button class="btn-action cancel" onclick="cancelOrder('${o.id}')" title="Annuler (remet le stock)">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += '</tbody></table></div>';
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        document.getElementById('ordersList').innerHTML = `
+            <div class="text-center py-5">
+                <i class="bi bi-exclamation-circle display-1 text-danger"></i>
+                <p class="text-danger mt-2">Erreur de chargement</p>
+                <button class="btn btn-sm btn-primary" onclick="loadOrders()">Réessayer</button>
+            </div>
+        `;
+    }
+}
+
+function filterOrders(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    loadOrders(filter);
+}
+
+// =============================================
+// 🎯 ACTIONS
+// =============================================
+
+function viewOrder(orderId) {
+    const o = allOrders.find(x => x.id === orderId);
+    if (!o) return;
+    const produits = o.produits || [];
+    const labels = { en_attente: 'En attente', validee: 'Validée', livree: 'Livrée', annulee: 'Annulée' };
+    const cls = { en_attente: 'pending', validee: 'processing', livree: 'delivered', annulee: 'cancelled' };
+    const addr = o.adresseLivraison || {};
+    const cli = o.client || {};
+    const date = o.dateCommande ? new Date(o.dateCommande).toLocaleString('fr-FR') : '—';
+    const fmt = n => (Number(n) || 0).toLocaleString('fr-FR') + ' FCFA';
+
+    const lignes = produits.map(p => `
+        <tr>
+            <td>${p.nom}</td>
+            <td class="text-center">${p.quantite}</td>
+            <td class="text-end">${fmt(p.prix)}</td>
+            <td class="text-end">${fmt((p.prix || 0) * p.quantite)}</td>
+        </tr>`).join('');
+
+    document.getElementById('orderModalBody').innerHTML = `
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <div style="font-weight:800;font-size:1.05rem;">${o.reference || '—'}</div>
+                <div style="font-size:0.82rem;color:#6c757d;">${date}</div>
+            </div>
+            <span class="om-badge ${cls[o.statut] || 'pending'}">${labels[o.statut] || o.statut}</span>
+        </div>
+        <div class="om-section"><h6>Client</h6><div class="val">${cli.nom || '—'}${cli.email ? ' · ' + cli.email : ''}</div></div>
+        <div class="om-section"><h6>Livraison</h6><div class="val">${[addr.adresse, addr.ville, addr.codePostal].filter(Boolean).join(', ') || '—'}</div></div>
+        ${o.localisation && o.localisation.mapsUrl ? `<div class="om-section"><h6>Position GPS</h6><div class="val"><a href="${o.localisation.mapsUrl}" target="_blank"><i class="bi bi-geo-alt-fill"></i> Voir sur Google Maps</a>${o.localisation.precision ? ' (~' + o.localisation.precision + ' m)' : ''}</div></div>` : ''}
+        <div class="om-section"><h6>Paiement</h6><div class="val">${o.modePaiement || '—'}</div></div>
+        <div class="om-section">
+            <h6>Articles</h6>
+            <table class="om-table">
+                <thead><tr><th>Produit</th><th class="text-center">Qté</th><th class="text-end">P.U.</th><th class="text-end">Total</th></tr></thead>
+                <tbody>${lignes}</tbody>
+            </table>
+            <div class="om-total"><span>Total</span><span>${fmt(o.montantTotal)}</span></div>
+        </div>
+    `;
+    document.getElementById('orderModal').classList.add('show');
+}
+
+function closeOrderModal() {
+    document.getElementById('orderModal').classList.remove('show');
+}
+
+// Valide la commande ET décrémente le stock (transaction).
+// Le champ stockDeduit empêche tout double-décompte.
+async function validateOrder(orderId) {
+    if (!confirm('✅ Valider cette commande ? Le stock des produits va être mis à jour.')) return;
+
+    try {
+        await db.runTransaction(async (t) => {
+            const orderRef = db.collection('orders').doc(orderId);
+            const orderSnap = await t.get(orderRef);
+            if (!orderSnap.exists) throw new Error('Commande introuvable');
+
+            const order = orderSnap.data();
+            const produits = order.produits || [];
+            const dejaDeduit = order.stockDeduit === true;
+
+            // --- LECTURES (toujours avant les écritures) ---
+            const refs = produits.map(p => p.productId ? db.collection('products').doc(p.productId) : null);
+            let snaps = [];
+            if (!dejaDeduit) {
+                snaps = await Promise.all(refs.map(r => r ? t.get(r) : Promise.resolve(null)));
+            }
+
+            // --- VÉRIFICATION DU STOCK (refuse si insuffisant) ---
+            if (!dejaDeduit) {
+                snaps.forEach((snap, i) => {
+                    if (snap && snap.exists) {
+                        const stock = snap.data().stock || 0;
+                        if (stock < produits[i].quantite) {
+                            throw new Error('Stock insuffisant pour « ' + produits[i].nom + ' » (dispo : ' + stock + ', demandé : ' + produits[i].quantite + ')');
+                        }
+                    }
+                });
+            }
+
+            // --- ÉCRITURES : décrément du stock ---
+            if (!dejaDeduit) {
+                snaps.forEach((snap, i) => {
+                    if (snap && snap.exists) {
+                        const stock = snap.data().stock || 0;
+                        t.update(refs[i], { stock: stock - produits[i].quantite });
+                    }
+                });
+            }
+            t.update(orderRef, { statut: 'validee', stockDeduit: true, dateValidation: new Date().toISOString() });
+        });
+
+        showToast('✅ Commande validée — stock mis à jour', 'success');
+        loadOrders();
+    } catch (error) {
+        console.error('Erreur:', error);
+        showToast(error.message || '❌ Erreur lors de la validation', 'danger');
+    }
+}
+
+// Marque la commande livrée (aucun impact stock : il a déjà été décrémenté à la validation).
+async function deliverOrder(orderId) {
+    if (!confirm('📦 Marquer cette commande comme livrée ?')) return;
+    try {
+        await db.collection('orders').doc(orderId).update({
+            statut: 'livree',
+            dateLivraison: new Date().toISOString()
+        });
+        showToast('📦 Commande marquée livrée', 'success');
+        loadOrders();
+    } catch (error) {
+        console.error('Erreur:', error);
+        showToast('❌ Erreur', 'danger');
+    }
+}
+
+// Annule la commande ET remet le stock SI il avait déjà été décrémenté.
+async function cancelOrder(orderId) {
+    if (!confirm('❌ Annuler cette commande ?')) return;
+
+    try {
+        await db.runTransaction(async (t) => {
+            const orderRef = db.collection('orders').doc(orderId);
+            const orderSnap = await t.get(orderRef);
+            if (!orderSnap.exists) throw new Error('Commande introuvable');
+
+            const order = orderSnap.data();
+            const produits = order.produits || [];
+            const etaitDeduit = order.stockDeduit === true;
+
+            // --- LECTURES ---
+            const refs = produits.map(p => p.productId ? db.collection('products').doc(p.productId) : null);
+            let snaps = [];
+            if (etaitDeduit) {
+                snaps = await Promise.all(refs.map(r => r ? t.get(r) : Promise.resolve(null)));
+            }
+
+            // --- ÉCRITURES : remise en stock ---
+            if (etaitDeduit) {
+                snaps.forEach((snap, i) => {
+                    if (snap && snap.exists) {
+                        const stock = snap.data().stock || 0;
+                        t.update(refs[i], { stock: stock + produits[i].quantite });
+                    }
+                });
+            }
+            t.update(orderRef, { statut: 'annulee', stockDeduit: false, dateAnnulation: new Date().toISOString() });
+        });
+
+        showToast('❌ Commande annulée' + '', 'warning');
+        loadOrders();
+    } catch (error) {
+        console.error('Erreur:', error);
+        showToast('❌ Erreur lors de l\'annulation', 'danger');
+    }
+}
+
+// =============================================
+// 📨 TOAST
+// =============================================
+
+function showToast(message, type = 'success') {
+    const container = document.createElement('div');
+    container.className = 'position-fixed bottom-0 end-0 p-3';
+    container.style.zIndex = '9999';
+    
+    const colors = {
+        success: 'bg-success',
+        danger: 'bg-danger',
+        warning: 'bg-warning',
+        info: 'bg-info'
+    };
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white ${colors[type] || 'bg-primary'} border-0`;
+    toast.role = 'alert';
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    container.appendChild(toast);
+    document.body.appendChild(container);
+    
+    const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+    bsToast.show();
+    
+    setTimeout(() => container.remove(), 4000);
+}
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+loadOrders();
+</script>
+
+</body>
+</html>

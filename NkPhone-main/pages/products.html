@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion produits - NK Phone</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 admin-sidebar">
+            <h4><i class="bi bi-phone"></i> NK Phone</h4>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <a href="../dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="products.html" class="active"><i class="bi bi-box"></i> Produits</a>
+            <a href="orders.html"><i class="bi bi-cart"></i> Commandes</a>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <a href="#" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+        </div>
+        
+        <!-- Main -->
+        <div class="col-md-10 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>📦 Produits</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">
+                    <i class="bi bi-plus-circle"></i> Ajouter
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <div id="productsList">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary"></div>
+                            <p>Chargement...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ajout -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5><i class="bi bi-plus-circle"></i> Ajouter un produit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="modalAlert" class="alert" style="display:none;"></div>
+                
+                <form id="productForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Nom *</label>
+                                <input type="text" id="pNom" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Marque</label>
+                                <input type="text" id="pMarque" class="form-control" placeholder="Apple, Samsung...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Prix (€) *</label>
+                                <input type="number" id="pPrix" class="form-control" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Stock *</label>
+                                <input type="number" id="pStock" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <select id="pType" class="form-select">
+                                    <option value="telephone">Téléphone</option>
+                                    <option value="accessoire">Accessoire</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea id="pDescription" class="form-control" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Photo *</label>
+                        <input type="file" id="pPhoto" class="form-control" accept="image/*" required>
+                        <img id="pPreview" class="img-fluid mt-2" style="max-height:150px; display:none; border-radius:8px;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="saveProductBtn">
+                    <i class="bi bi-save"></i> Ajouter
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/firebase.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script src="../assets/js/app.js"></script>
+
+<script>
+// Vérifier admin
+if (!isAdmin()) {
+    window.location.href = '../login.html';
+}
+
+let selectedFile = null;
+
+// =============================================
+// 📸 PRÉVISUALISATION
+// =============================================
+
+document.getElementById('pPhoto').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    if (file.size > 5 * 1024 * 1024) {
+        alert('Image trop grande (max 5MB)');
+        this.value = '';
+        return;
+    }
+    
+    selectedFile = file;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const preview = document.getElementById('pPreview');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+});
+
+// =============================================
+// 📦 CHARGER LES PRODUITS
+// =============================================
+
+async function loadProducts() {
+    try {
+        const snapshot = await db.collection('products').orderBy('dateCreation', 'desc').get();
+        const container = document.getElementById('productsList');
+        
+        if (snapshot.empty) {
+            container.innerHTML = '<p class="text-center text-muted">Aucun produit</p>';
+            return;
+        }
+        
+        let html = `
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Nom</th>
+                            <th>Marque</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        snapshot.forEach(doc => {
+            const p = doc.data();
+            const image = p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/50';
+            
+            html += `
+                <tr>
+                    <td><img src="${image}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.src='https://via.placeholder.com/50'"></td>
+                    <td><strong>${p.nom}</strong></td>
+                    <td>${p.marque || '-'}</td>
+                    <td>${p.prix} €</td>
+                    <td><span class="badge ${p.stock > 10 ? 'bg-success' : 'bg-warning'}">${p.stock}</span></td>
+                    <td><span class="badge ${p.type === 'telephone' ? 'bg-primary' : 'bg-success'}">${p.type}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteProduct('${doc.id}')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += '</tbody></table></div>';
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        document.getElementById('productsList').innerHTML = '<p class="text-danger">Erreur de chargement</p>';
+    }
+}
+
+// =============================================
+// 🗑️ SUPPRIMER
+// =============================================
+
+async function deleteProduct(productId) {
+    if (!confirm('Supprimer ce produit ?')) return;
+    
+    try {
+        await db.collection('products').doc(productId).delete();
+        showToast('Produit supprimé', 'success');
+        loadProducts();
+    } catch (error) {
+        console.error('Erreur:', error);
+        showToast('Erreur lors de la suppression', 'danger');
+    }
+}
+
+// =============================================
+// 💾 AJOUTER
+// =============================================
+
+document.getElementById('saveProductBtn').addEventListener('click', async function() {
+    const nom = document.getElementById('pNom').value.trim();
+    const prix = parseFloat(document.getElementById('pPrix').value);
+    const stock = parseInt(document.getElementById('pStock').value);
+    const marque = document.getElementById('pMarque').value.trim();
+    const type = document.getElementById('pType').value;
+    const description = document.getElementById('pDescription').value.trim();
+    
+    const alert = document.getElementById('modalAlert');
+    alert.style.display = 'none';
+    
+    if (!nom || !prix || isNaN(stock)) {
+        alert.className = 'alert alert-warning';
+        alert.textContent = 'Remplissez tous les champs obligatoires';
+        alert.style.display = 'block';
+        return;
+    }
+    
+    if (!selectedFile) {
+        alert.className = 'alert alert-warning';
+        alert.textContent = 'Sélectionnez une photo';
+        alert.style.display = 'block';
+        return;
+    }
+    
+    const btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Ajout...';
+    
+    try {
+        // Créer le produit
+        const docRef = await db.collection('products').add({
+            nom: nom,
+            prix: prix,
+            stock: stock,
+            marque: marque || 'Sans marque',
+            type: type,
+            categorieId: 'cat_smartphones',
+            estNeuf: true,
+            description: description || '',
+            estActif: true,
+            dateCreation: new Date().toISOString()
+        });
+        
+        // Upload photo
+        const path = `products/${docRef.id}/${selectedFile.name}`;
+        const ref = storage.ref().child(path);
+        const snapshot = await ref.put(selectedFile);
+        const imageUrl = await snapshot.ref.getDownloadURL();
+        
+        // Mettre à jour
+        await db.collection('products').doc(docRef.id).update({
+            images: [imageUrl]
+        });
+        
+        // Fermer modal
+        bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+        showToast('✅ Produit ajouté !', 'success');
+        loadProducts();
+        
+        // Réinitialiser
+        document.getElementById('productForm').reset();
+        document.getElementById('pPreview').style.display = 'none';
+        selectedFile = null;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        alert.className = 'alert alert-danger';
+        alert.textContent = 'Erreur: ' + error.message;
+        alert.style.display = 'block';
+    }
+    
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-save"></i> Ajouter';
+});
+
+// =============================================
+// 🚀 INIT
+// =============================================
+
+loadProducts();
+</script>
+
+</body>
+</html>
